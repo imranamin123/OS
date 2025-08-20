@@ -1,0 +1,157 @@
+﻿@model DTO.Location
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+
+
+@if (TempData["Msg"] != null)
+{
+
+    <div class="alert alert-dismissible alert-info">
+        <button type="button" class="close" data-dismiss="alert">&times;</button>
+        <h4>@TempData["Msg"].ToString()</h4>
+    </div>
+}
+
+
+<div id="content">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>Location Form</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item active">General Form</li>
+                    </ol>
+                </div>
+            </div>
+        </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <!-- left column -->
+                <div class="col-md-12">
+
+
+                    <!-- Horizontal Form -->
+                    <div class="card card-primary">
+                        <div class="card-header">
+                            <h3 class="card-title">Location Form</h3>
+                        </div>
+                        <!-- /.card-header -->
+                        <!-- form start -->
+                        @using (Html.BeginForm("LocationEdit", "Location", FormMethod.Post))
+                        {
+
+                            @Html.HiddenFor(model => model.Id)
+                            <div class="card-body">
+                                <div class="form-group row">
+                                    @*@Html.LabelFor(model => model.Area_Id, "Area_Id", htmlAttributes: new { @class = "control-label col-md-2" })*@
+                                    <label for="Area_Id" class="control-label col-md-1">Id</label>
+                                    <div class="col-sm-11">
+                                        @Html.DropDownListFor(model => model.Area_Id, (SelectList)ViewBag.AreaId, htmlAttributes: new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.Area_Id, "", new { @class = "text-danger" })
+
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    @Html.LabelFor(model => model.Title, htmlAttributes: new { @class = "control-label col-md-1" })
+                                    <div class="col-md-11">
+                                        @Html.EditorFor(model => model.Title, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+
+                            </div>
+                            <!-- /.card-body -->
+                            <div class="card-footer">
+                                <div class="form-group col-sm-12 marginTop-10">
+                                    <div class="col-sm-6">
+
+                                        <a href="/Admin/Location/LocationList" class="btn btn-info ">Back to List</a>
+                                        <a href="/Admin/Location/LocationCreate/0" class="btn btn-success">Add</a>
+                                        <a href="#" class="btn btn-danger " onclick="location.reload();">Cancel</a>
+                                        @*<a href="#" class="btn btn-primary SaveSecUser ">Save</a>*@
+                                        <button id="btnSave" class="btn btn-primary">Save</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- /.card-footer -->
+                        }
+                    </div>
+                    <!-- /.card -->
+                </div>
+                <!--/.col (left) -->
+            </div>
+            <!-- /.row -->
+        </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- /.content -->
+</div>
+
+<script src="~/Scripts/jquery-1.12.4.js"></script>
+@section Scripts {
+    
+    @*<script>
+
+        $().ready(function () {
+
+
+            $("#myForm").submit(function (event) {
+                debugger;
+                event.preventDefault(); // Prevent immediate submission
+
+
+                if ($("#Title").val() == undefined || $("#Title").val() == "") {
+                    return false;
+                }
+
+                var obj = getObject();
+
+                $.post("/Admin/Location/LocationCreate", { Location: obj }).done(function (res) {
+
+                    if (res != null) {
+                        window.location.href = "/Admin/Location/LocationList";
+                    }
+                    else {
+
+                    }
+                }).fail(function (ex) {
+
+                    alert(ex.responseText);
+
+                }).always(function () {
+                });
+
+                return false;
+            });
+
+
+        });
+
+        function getObject() {
+            var obj = {
+                Id: 0,
+                Title: $("#Title").val(),
+                Country_Id: $("#Country_Id").val()
+            }
+            return obj;
+        }
+
+
+    </script>*@
+
+}

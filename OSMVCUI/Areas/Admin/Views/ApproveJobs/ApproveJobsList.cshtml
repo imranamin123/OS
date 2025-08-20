@@ -1,0 +1,421 @@
+﻿@model IEnumerable<DTO.Job>
+@{
+    ViewBag.Title = "Manage Jobs";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+
+
+
+<div id="content">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>Manage Jobs</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item active">DataTables</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <!-- /.container-fluid -->
+        <!--</section>-->
+        @if (TempData["Msg"] != null)
+        {
+
+            <div class="alert alert-success alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert">&times;</button>
+                <h4>@TempData["Msg"].ToString()</h4>
+            </div>
+
+            @*<div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <strong>Holy guacamole!</strong> You should check in on some of those fields below.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>*@
+        }
+
+        <!-- Search content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <!-- left column -->
+                    <div class="col-md-12">
+
+                        <!-- Horizontal Form -->
+                        <div class="card card-primary">
+
+                            <!-- /.card-body -->
+
+                        </div>
+                        <!-- /.card -->
+                    </div>
+                    <!--/.col (left) -->
+                </div>
+                <!-- /.row -->
+            </div><!-- /.container-fluid -->
+        </section>
+
+        <!-- /.content -->
+        <!-- List content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            @*<div class="card-header">
+                                    <h3 class="card-title">Areas</h3>
+                                </div>*@
+                            <!-- /.card-header -->
+                            <div class="card-body">
+                                <div id="example2_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                                    <div class="row">
+                                        <div class="col-sm-12 col-md-6"></div><div class="col-sm-12 col-md-6"></div>
+                                    </div><div class="row">
+                                        <div class="col-sm-12">
+
+                                            <br />
+                                            <div id="ApproveJobsList">
+
+
+                                                <ul class="nav nav-pills table-bordered" style="padding:12px;">
+
+
+                                                    <li style="margin-right: 10px; padding-top: 7px;">@Html.ActionLink("All", "ApproveJobsList", new { status = 0 })</li>
+                                                    <li style="padding-right: 10px; padding-top: 7px;"> @Html.ActionLink("Pending", "ApproveJobsList", new { status = 1 })</li>
+                                                    <li style="padding-right: 10px; padding-top: 7px; "> @Html.ActionLink("Accepted", "ApproveJobsList", new { status = 2 })</li>
+                                                    <li style="padding-right: 10px; padding-top: 7px; "> @Html.ActionLink("Rejected", "ApproveJobsList", new { status = 3 })</li>
+
+                                                    <li></li>
+
+                                                    @if (ViewBag.Status == 0)
+                                                    {
+                                                        <li class="selected btn btn-primary " style="width: 87px;">All</li>
+                                                    }
+                                                    @if (ViewBag.Status == 1)//pending
+                                                    {
+                                                        <li class="selected btn btn-primary" style="width: 87px;"> Pending</li>
+                                                    }
+                                                    @if (ViewBag.Status == 2)// Accepted
+                                                    {
+                                                        <li class="selected btn btn-primary" style="width: 87px;"> Accepted</li>
+                                                    }
+                                                    @if (ViewBag.Status == 3)//Rejected
+                                                    {
+                                                        <li class="selected  btn btn-primary" style="width: 87px;"> Rejected</li>
+                                                    }
+
+
+                                                    @*@if (ViewBag.Status == 0)
+                                                        {
+                                                            <li class="selected nav-link btn btn-primary">@Html.ActionLink("All", "Index", new { status = 0 })</li>
+                                                        }
+                                                        else
+                                                        {
+                                                            <li>@Html.ActionLink("All", "Index", new { status = 0, @class = "nav-link btn btn-primary" })</li>
+                                                        }
+                                                        @if (ViewBag.Status == 1)//pending
+                                                        {
+                                                            <li class="selected btn btn-primary"> @Html.ActionLink("Pending", "Index", new { status = 1 })</li>
+                                                        }
+                                                        else
+                                                        {
+                                                            <li> @Html.ActionLink("Pending", "Index", new { status = 1, @class = "nav-link btn btn-primary" })</li>
+                                                        }
+                                                        @if (ViewBag.Status == 2)// Accepted
+                                                        {
+                                                            <li class="selected btn btn-primary"> @Html.ActionLink("Accepted", "Index", new { status = 2 })</li>
+                                                        }
+                                                        else
+                                                        {
+                                                            <li> @Html.ActionLink("Accepted", "Index", new { status = 2, @class = "btn btn btn-primary" })</li>
+                                                        }
+                                                        @if (ViewBag.Status == 3)//Rejected
+                                                        {
+                                                            <li class="selected  btn btn-primary"> @Html.ActionLink("Rejected", "Index", new { status = 3 })</li>
+                                                        }
+                                                        else
+                                                        {
+                                                            <li> @Html.ActionLink("Rejected", "Index", new { status = 3, @class = "btn btn btn-primary" })</li>
+                                                        }*@
+
+                                                </ul>
+
+                                                <div id="Data">
+                                                    @Html.Partial("pv_ApproveJobs", Model)
+                                                </div>
+
+
+                                                <input type="button" id="Approve" value="Approve" class="btn btn-primary" />
+                                                <input type="button" id="Reject" value="Reject" class="btn btn-primary" />
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- /.card-body -->
+                            </div>
+                            <!-- /.card -->
+
+                        </div>
+                        <!-- /.col -->
+                    </div>
+                    <!-- /.row -->
+                </div>
+                <!-- /.container-fluid -->
+            </div>
+        </section>
+        <!-- /.content -->
+    </section>
+</div>
+
+
+<script src="~/V3/docs/assets/plugins/jquery/jquery.min.js"></script>
+
+@section scripts{
+    <script>
+        $().ready(function () {
+            var checkIds;
+
+            $(document).ajaxStart(function () {
+                $("#loading").show();
+            });
+
+            $(document).ajaxStop(function () {
+                $("#loading").hide();
+            });
+
+            BindSelectAll();
+
+
+            $("#Approve").click(function (event) {
+               checkIds = $(".chk").filter(":checked").map(function () { return this.id });
+                $.ajax({
+                    type: "POST",
+                    url:"@Url.Action( "ApproveOrRejectAll", "ApproveJobs")",
+                    traditional: true,
+                    data:{Ids:checkIds.toArray(), Status:2, CurrentStatus:"@ViewBag.Status"},
+                    success:function(data){
+                        $("#Data").html(data);
+                        BindSelectAll();
+                    },
+                    error:function(){
+                        debugger;
+                        alert("Error");
+                    }
+                });
+            });
+
+            $("#Reject").click(function (event) {
+
+                checkIds = $(".chk").filter(":checked").map(function () { return this.id });
+                var st = @ViewBag.Status;
+                $.ajax({
+
+                    type: "POST",
+                    url:"@Url.Action( "ApproveOrRejectAll", "ApproveJobs")",
+                    traditional: true,
+                    data: { Ids: checkIds.toArray(), Status: "3",CurrentStatus:st},
+                    success: function (data) {
+                        $("#Data").html(data);
+                        BindSelectAll();
+                    },
+                    error: function (xhr, ajaxOptions, thrownError) {
+                        alert('Error Occured: ' + xhr.status + ' ' + thrownError);
+                    }
+                });
+
+            });
+        });
+
+        function BindSelectAll() {
+            $("#SelectAll").click(function (event) {
+                if (this.checked) {
+                    $(".chk").each(function () {
+                        this.checked = true;
+                    });
+                }
+                else {
+                    $(".chk").each(function () {
+                        this.checked = false;
+                    });
+                }
+            });
+        }
+
+        function ConfirmApprove() {
+            return confirm("Are you sure you want to Approve?");
+        }
+
+        function ConfirmReject() {
+            return confirm("Are you sure you want to Reject?");
+        }
+
+    </script>
+
+}
+
+    @*<div id="content">
+
+            <script src="~/Scripts/jquery-1.10.2.js"></script>
+
+            <h2>Manage Jobs</h2>
+
+            @if (TempData["Msg"] != null)
+            {
+                <div class="alert alert-dismissible alert-info">
+                    <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    <h4>@TempData["Msg"].ToString()</h4>
+                </div>
+            }
+
+
+
+
+
+            <div id="loading" class="modal table-bordered">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title">Loading...</h4>
+                        </div>
+                    </div>
+                    <div class="modal-body">
+                        <div class="progress progress-striped active">
+                            <div class="progress-bar" style="width:100%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <ul class="nav nav-pills table-bordered">
+                @if (ViewBag.Status == 0) // all
+                {
+                    <li class="selected">@Html.ActionLink("All", "ApproveJobsList", new { status = 0 })</li>
+                }
+                else
+                {
+                    <li>@Html.ActionLink("All", "ApproveJobsList", new { status = 0 })</li>
+                }
+                @if (ViewBag.Status == 1)//pending
+                {
+                    <li class="selected"> @Html.ActionLink("Pending", "ApproveJobsList", new { status = 1 })</li>
+                }
+                else
+                {
+                    <li> @Html.ActionLink("Pending", "ApproveJobsList", new { status = 1 })</li>
+                }
+                @if (ViewBag.Status == 2)// Accepted
+                {
+                    <li class="selected"> @Html.ActionLink("Accepted", "ApproveJobsList", new { status = 2 })</li>
+                }
+                else
+                {
+                    <li> @Html.ActionLink("Accepted", "ApproveJobsList", new { status = 2 })</li>
+                }
+                @if (ViewBag.Status == 3)//Rejected
+                {
+                    <li class="selected"> @Html.ActionLink("Rejected", "ApproveJobsList", new { status = 3 })</li>
+                }
+                else
+                {
+                    <li> @Html.ActionLink("Rejected", "ApproveJobsList", new { status = 3 })</li>
+                }
+
+            </ul>
+
+            <div id="Data">
+                @Html.Partial("pv_ApproveJobs", Model)
+            </div>
+
+
+            <input type="button" id="Approve" value="Approve" class="btn btn-primary" />
+            <input type="button" id="Reject" value="Reject" class="btn btn-primary" />
+
+
+            <script>
+            $().ready(function () {
+                var checkIds;
+
+                $(document).ajaxStart(function () {
+                    $("#loading").show();
+                });
+
+                $(document).ajaxStop(function () {
+                    $("#loading").hide();
+                });
+
+                BindSelectAll();
+
+
+                $("#Approve").click(function (event) {
+                   checkIds = $(".chk").filter(":checked").map(function () { return this.id });
+                    $.ajax({
+                        type: "POST",
+                        url:"@Url.Action( "ApproveOrRejectAll", "ApproveJobs")",
+                        traditional: true,
+                        data:{Ids:checkIds.toArray(), Status:2, CurrentStatus:"@ViewBag.Status"},
+                        success:function(data){
+                            $("#Data").html(data);
+                            BindSelectAll();
+                        },
+                        error:function(){
+                            debugger;
+                            alert("Error");
+                        }
+                    });
+                });
+
+                $("#Reject").click(function (event) {
+
+                    checkIds = $(".chk").filter(":checked").map(function () { return this.id });
+                    var st = @ViewBag.Status;
+                    $.ajax({
+
+                        type: "POST",
+                        url:"@Url.Action( "ApproveOrRejectAll", "ApproveJobs")",
+                        traditional: true,
+                        data: { Ids: checkIds.toArray(), Status: "3",CurrentStatus:st},
+                        success: function (data) {
+                            $("#Data").html(data);
+                            BindSelectAll();
+                        },
+                        error: function (xhr, ajaxOptions, thrownError) {
+                            alert('Error Occured: ' + xhr.status + ' ' + thrownError);
+                        }
+                    });
+
+                });
+            });
+
+            function BindSelectAll() {
+                $("#SelectAll").click(function (event) {
+                    if (this.checked) {
+                        $(".chk").each(function () {
+                            this.checked = true;
+                        });
+                    }
+                    else {
+                        $(".chk").each(function () {
+                            this.checked = false;
+                        });
+                    }
+                });
+            }
+
+            function ConfirmApprove() {
+                return confirm("Are you sure you want to Approve?");
+            }
+
+            function ConfirmReject() {
+                return confirm("Are you sure you want to Reject?");
+            }
+
+            </script>
+
+        </div>*@

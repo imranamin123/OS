@@ -1,0 +1,107 @@
+﻿@model DTO.Job
+
+@{
+    ViewBag.Title = "Detail";
+    Layout = "~/Areas/Common/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<link href="~/css/style.css" rel="stylesheet" />
+
+<h1>School Detail</h1>
+
+<div class="hero">
+    <div class="container">
+        <h1 id="heroSchoolName">Job Details</h1>
+        @*<p>Search your required job here</p>*@
+    </div>
+
+    <div class="wave"></div>
+</div>
+<div class="container mt-5">
+    <div class="row">
+        <!-- Main Content Area - 70% -->
+        <div class="col-lg-8 col-md-12 mb-4">
+            <div class="content-area">
+                @*<img id="schoolImage" src="~/Images/sample.jpg" class="school-img" alt="School Image">*@
+
+                <!-- Details -->
+                <div>
+                    <div class="section-title">Details</div>
+                    <div class="details-grid">
+                        <div class="detail-item"><strong>Title:</strong> <span id="website">@Model.Title</span></div>
+                        <div class="detail-item"><strong>School:</strong> <span id="country">@Model.School.SchoolName</span></div>
+                        <div class="detail-item"><strong>Posting Location:</strong> <span id="city">@Model.School.Location.Title, @Model.School.Area.Title, @Model.School.City.Title</span></div>
+                        <div class="detail-item"><strong>Salary: </strong> <span id="city">@Model.SalaryFrom - @Model.SalaryTo</span></div>
+                        <div class="detail-item"><strong>Qualification:</strong> <span id="city">@Model.EducationType.Title</span></div>
+                        <div class="detail-item"><strong>Positions:</strong> <span id="city">@Model.TotalPositions</span></div>
+                        <div class="detail-item"><strong>Contact #:</strong> <span id="city">@Model.ContactNo</span></div>
+                        <div class="detail-item"><strong>Email:</strong> <span id="city">@Model.ContactEmail</span></div>
+
+
+                        @*<div class="detail-item"><strong>City:</strong> <span id="city">@Model.School.City.Title</span></div>
+        <div class="detail-item"><strong>Area:</strong> <span id="area">@Model.School.Area.Title </span></div>
+        <div class="detail-item"><strong>Location:</strong> <span id="location">@Model.School.Location.Title</span></div>*@
+
+                        @*<div class="detail-item"><strong>Posting Location:</strong> <span id="gender">@Model.PostingLocation</span></div>*@
+                        <div class="detail-item"><strong>Status:</strong> <span id="status">@Model.StatusType.Title</span></div>
+                    </div>
+                </div>
+
+
+                <!-- Description -->
+                <div>
+                    <div class="section-title">Description</div>
+                    <div class="description" id="descriptionText">@Html.Raw(Model.Description)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ad Area - 30% -->
+        <div class="col-md-3 col-lg-4">
+            <div class="p-4 bg-white shadow-sm rounded">
+                <h5 class="text-center text-muted mb-4"></h5>
+
+                <!-- Mock Ad 1 -->
+                <div class="mb-4 border rounded shadow-sm p-3 bg-light">
+                    <small class="text-muted d-block mb-1">Sponsored</small>
+                    <a href="#" target="_blank" class="text-decoration-none text-dark">
+                        <div class="ad-img-container">
+                            <img src="https://picsum.photos/300/150?random=1" class="ad-img rounded mb-2" alt="Ad Banner">
+                        </div>
+                        <h6 class="mb-1">Top-Rated Schools Near You</h6>
+                        <p class="mb-0 text-muted small">Enroll today and get early admission discounts!</p>
+                    </a>
+                </div>
+
+                <!-- Mock Ad 2 -->
+                <div class="mb-4 border rounded shadow-sm p-3 bg-light">
+                    <small class="text-muted d-block mb-1">Advertisement</small>
+                    <a href="#" target="_blank" class="text-decoration-none text-dark">
+                        <div class="ad-img-container">
+                            <img src="https://picsum.photos/300/150?random=2" class="ad-img rounded mb-2" alt="Ad Banner">
+                        </div>
+                        <h6 class="mb-1">Buy School Supplies Online</h6>
+                        <p class="mb-0 text-muted small">Back-to-school kits, uniforms &amp; more. Fast delivery.</p>
+                    </a>
+                </div>
+
+                <!-- Mock Ad 3 -->
+                <div class="mb-4 border rounded shadow-sm p-3 bg-light">
+                    <small class="text-muted d-block mb-1">Advertisement</small>
+                    <a href="#" target="_blank" class="text-decoration-none text-dark">
+                        <div class="ad-img-container">
+                            <img src="https://picsum.photos/300/150?random=1" class="ad-img rounded mb-2" alt="Ad Banner">
+                        </div>
+                        <h6 class="mb-1">Buy School Supplies Online</h6>
+                        <p class="mb-0 text-muted small">Back-to-school kits, uniforms &amp; more. Fast delivery.</p>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+

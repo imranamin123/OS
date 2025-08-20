@@ -1,0 +1,649 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="OSModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="Area">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Title" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="City_Id" Type="Int64" Nullable="false" />
+    <NavigationProperty Name="City" Relationship="Self.FK_Area_City" FromRole="Area" ToRole="City" />
+    <NavigationProperty Name="Locations" Relationship="Self.FK_Location_Area" FromRole="Area" ToRole="Location" />
+    <Property Name="StatusType_Id" Type="Int16" />
+    <NavigationProperty Name="Schools" Relationship="OSModel.FK_School_Area" FromRole="Area" ToRole="School" />
+  </EntityType>
+  <EntityType Name="City">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Title" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Country_Id" Type="Int64" Nullable="false" />
+    <NavigationProperty Name="Areas" Relationship="Self.FK_Area_City" FromRole="City" ToRole="Area" />
+    <NavigationProperty Name="Country" Relationship="Self.FK_City_Country" FromRole="City" ToRole="Country" />
+    <Property Name="StatusType_Id" Type="Int16" />
+    <NavigationProperty Name="Schools" Relationship="OSModel.FK_School_City" FromRole="City" ToRole="School" />
+  </EntityType>
+  <EntityType Name="Country">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Title" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="Cities" Relationship="Self.FK_City_Country" FromRole="Country" ToRole="City" />
+    <Property Name="StatusType_Id" Type="Int16" />
+    <NavigationProperty Name="Schools" Relationship="OSModel.FK_School_Country" FromRole="Country" ToRole="School" />
+  </EntityType>
+  <EntityType Name="CurriculaType">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int16" Nullable="false" />
+    <Property Name="Title" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <NavigationProperty Name="School_CurriculaType" Relationship="Self.FK_School_CurriculaType_CurriculaType" FromRole="CurriculaType" ToRole="School_CurriculaType" />
+  </EntityType>
+  <EntityType Name="EducationType">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int16" Nullable="false" />
+    <Property Name="Title" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Jobs" Relationship="OSModel.FK_Job_EducationType" FromRole="EducationType" ToRole="Job" />
+  </EntityType>
+  <EntityType Name="Gender">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int16" Nullable="false" />
+    <Property Name="Title" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Jobs" Relationship="OSModel.FK_Job_Gender" FromRole="Gender" ToRole="Job" />
+  </EntityType>
+  <EntityType Name="GenderType">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int16" Nullable="false" />
+    <Property Name="Title" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+    <NavigationProperty Name="Schools" Relationship="OSModel.FK_School_GenderType" FromRole="GenderType" ToRole="School" />
+  </EntityType>
+  <EntityType Name="JobCareerLevelType">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int16" Nullable="false" />
+    <Property Name="Title" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Jobs" Relationship="OSModel.FK_Job_JobCareerLevelType" FromRole="JobCareerLevelType" ToRole="Job" />
+  </EntityType>
+  <EntityType Name="JobCategoryType">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int16" Nullable="false" />
+    <Property Name="Title" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Jobs" Relationship="OSModel.FK_Job_JobCategoryType" FromRole="JobCategoryType" ToRole="Job" />
+  </EntityType>
+  <EntityType Name="JobShiftType">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int16" Nullable="false" />
+    <Property Name="Title" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Jobs" Relationship="OSModel.FK_Job_JobShiftType" FromRole="JobShiftType" ToRole="Job" />
+  </EntityType>
+  <EntityType Name="JobType">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int16" Nullable="false" />
+    <Property Name="Title" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Jobs" Relationship="OSModel.FK_Job_JobType" FromRole="JobType" ToRole="Job" />
+  </EntityType>
+  <EntityType Name="Location">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Title" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Area_Id" Type="Int64" Nullable="false" />
+    <NavigationProperty Name="Area" Relationship="Self.FK_Location_Area" FromRole="Location" ToRole="Area" />
+    <Property Name="StatusType_Id" Type="Int16" />
+    <NavigationProperty Name="Schools" Relationship="OSModel.FK_School_Location" FromRole="Location" ToRole="School" />
+  </EntityType>
+  <EntityType Name="School_CurriculaType">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="School_Id" Type="Int64" Nullable="false" />
+    <Property Name="CurriculaType_Id" Type="Int16" Nullable="false" />
+    <Property Name="Description" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="CurriculaType" Relationship="Self.FK_School_CurriculaType_CurriculaType" FromRole="School_CurriculaType" ToRole="CurriculaType" />
+    <NavigationProperty Name="School" Relationship="OSModel.FK_School_CurriculaType_School" FromRole="School_CurriculaType" ToRole="School" />
+  </EntityType>
+  <EntityType Name="School_SchoolType">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="School_Id" Type="Int64" />
+    <Property Name="SchoolType_Id" Type="Int16" />
+    <Property Name="Description" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="SchoolType" Relationship="Self.FK_School_SchoolType_SchoolType" FromRole="School_SchoolType" ToRole="SchoolType" />
+    <NavigationProperty Name="School" Relationship="OSModel.FK_School_SchoolType_School1" FromRole="School_SchoolType" ToRole="School" />
+  </EntityType>
+  <EntityType Name="SchoolType">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int16" Nullable="false" />
+    <Property Name="Title" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <NavigationProperty Name="School_SchoolType" Relationship="Self.FK_School_SchoolType_SchoolType" FromRole="SchoolType" ToRole="School_SchoolType" />
+    <NavigationProperty Name="Schools" Relationship="OSModel.FK_School_SchoolType" FromRole="SchoolType" ToRole="School" />
+  </EntityType>
+  <EntityType Name="StatusType">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int16" Nullable="false" />
+    <Property Name="Title" Type="String" MaxLength="10" FixedLength="true" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="Jobs" Relationship="OSModel.FK_Job_StatusType" FromRole="StatusType" ToRole="Job" />
+    <NavigationProperty Name="Schools" Relationship="OSModel.FK_School_Status" FromRole="StatusType" ToRole="School" />
+  </EntityType>
+  <EntityType Name="UserGroupType">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int64" Nullable="false" />
+    <Property Name="Title" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="StatusType_Id" Type="Int16" Nullable="false" />
+    <NavigationProperty Name="Users" Relationship="Self.FK_Users_UserGroup" FromRole="UserGroupType" ToRole="Users" />
+  </EntityType>
+  <EntityType Name="User">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="username" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="password" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="FirstName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="LastName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="UserGroup_Id" Type="Int64" Nullable="false" />
+    <Property Name="StatusType_Id" Type="Int16" Nullable="false" />
+    <NavigationProperty Name="UserGroupType" Relationship="Self.FK_Users_UserGroup" FromRole="Users" ToRole="UserGroupType" />
+    <NavigationProperty Name="Schools" Relationship="OSModel.FK_School_Users" FromRole="User" ToRole="School" />
+  </EntityType>
+  <Association Name="FK_Area_City">
+    <End Role="City" Type="Self.City" Multiplicity="1" />
+    <End Role="Area" Type="Self.Area" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="City">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Area">
+        <PropertyRef Name="City_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Location_Area">
+    <End Role="Area" Type="Self.Area" Multiplicity="1" />
+    <End Role="Location" Type="Self.Location" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Area">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Location">
+        <PropertyRef Name="Area_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_City_Country">
+    <End Role="Country" Type="Self.Country" Multiplicity="1" />
+    <End Role="City" Type="Self.City" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Country">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="City">
+        <PropertyRef Name="Country_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_School_CurriculaType_CurriculaType">
+    <End Role="CurriculaType" Type="Self.CurriculaType" Multiplicity="1" />
+    <End Role="School_CurriculaType" Type="Self.School_CurriculaType" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CurriculaType">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="School_CurriculaType">
+        <PropertyRef Name="CurriculaType_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_School_SchoolType_SchoolType">
+    <End Role="SchoolType" Type="Self.SchoolType" Multiplicity="0..1" />
+    <End Role="School_SchoolType" Type="Self.School_SchoolType" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SchoolType">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="School_SchoolType">
+        <PropertyRef Name="SchoolType_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Users_UserGroup">
+    <End Role="UserGroupType" Type="Self.UserGroupType" Multiplicity="1" />
+    <End Role="Users" Type="Self.User" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="UserGroupType">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Users">
+        <PropertyRef Name="UserGroup_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="OSDBContext" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Areas" EntityType="Self.Area" />
+    <EntitySet Name="Cities" EntityType="Self.City" />
+    <EntitySet Name="Countries" EntityType="Self.Country" />
+    <EntitySet Name="CurriculaTypes" EntityType="Self.CurriculaType" />
+    <EntitySet Name="EducationTypes" EntityType="Self.EducationType" />
+    <EntitySet Name="Genders" EntityType="Self.Gender" />
+    <EntitySet Name="GenderTypes" EntityType="Self.GenderType" />
+    <EntitySet Name="JobCareerLevelTypes" EntityType="Self.JobCareerLevelType" />
+    <EntitySet Name="JobCategoryTypes" EntityType="Self.JobCategoryType" />
+    <EntitySet Name="JobShiftTypes" EntityType="Self.JobShiftType" />
+    <EntitySet Name="JobTypes" EntityType="Self.JobType" />
+    <EntitySet Name="Locations" EntityType="Self.Location" />
+    <EntitySet Name="School_CurriculaType" EntityType="Self.School_CurriculaType" />
+    <EntitySet Name="School_SchoolType" EntityType="Self.School_SchoolType" />
+    <EntitySet Name="SchoolTypes" EntityType="Self.SchoolType" />
+    <EntitySet Name="StatusTypes" EntityType="Self.StatusType" />
+    <EntitySet Name="UserGroupTypes" EntityType="Self.UserGroupType" />
+    <EntitySet Name="Users" EntityType="Self.User" />
+    <AssociationSet Name="FK_Area_City" Association="Self.FK_Area_City">
+      <End Role="City" EntitySet="Cities" />
+      <End Role="Area" EntitySet="Areas" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Location_Area" Association="Self.FK_Location_Area">
+      <End Role="Area" EntitySet="Areas" />
+      <End Role="Location" EntitySet="Locations" />
+    </AssociationSet>
+    <AssociationSet Name="FK_City_Country" Association="Self.FK_City_Country">
+      <End Role="Country" EntitySet="Countries" />
+      <End Role="City" EntitySet="Cities" />
+    </AssociationSet>
+    <AssociationSet Name="FK_School_CurriculaType_CurriculaType" Association="Self.FK_School_CurriculaType_CurriculaType">
+      <End Role="CurriculaType" EntitySet="CurriculaTypes" />
+      <End Role="School_CurriculaType" EntitySet="School_CurriculaType" />
+    </AssociationSet>
+    <AssociationSet Name="FK_School_SchoolType_SchoolType" Association="Self.FK_School_SchoolType_SchoolType">
+      <End Role="SchoolType" EntitySet="SchoolTypes" />
+      <End Role="School_SchoolType" EntitySet="School_SchoolType" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Users_UserGroup" Association="Self.FK_Users_UserGroup">
+      <End Role="UserGroupType" EntitySet="UserGroupTypes" />
+      <End Role="Users" EntitySet="Users" />
+    </AssociationSet>
+    <EntitySet Name="Jobs" EntityType="OSModel.Job" />
+    <AssociationSet Name="FK_Job_EducationType" Association="OSModel.FK_Job_EducationType">
+      <End Role="EducationType" EntitySet="EducationTypes" />
+      <End Role="Job" EntitySet="Jobs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Job_Gender" Association="OSModel.FK_Job_Gender">
+      <End Role="Gender" EntitySet="Genders" />
+      <End Role="Job" EntitySet="Jobs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Job_JobCareerLevelType" Association="OSModel.FK_Job_JobCareerLevelType">
+      <End Role="JobCareerLevelType" EntitySet="JobCareerLevelTypes" />
+      <End Role="Job" EntitySet="Jobs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Job_JobCategoryType" Association="OSModel.FK_Job_JobCategoryType">
+      <End Role="JobCategoryType" EntitySet="JobCategoryTypes" />
+      <End Role="Job" EntitySet="Jobs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Job_JobShiftType" Association="OSModel.FK_Job_JobShiftType">
+      <End Role="JobShiftType" EntitySet="JobShiftTypes" />
+      <End Role="Job" EntitySet="Jobs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Job_JobType" Association="OSModel.FK_Job_JobType">
+      <End Role="JobType" EntitySet="JobTypes" />
+      <End Role="Job" EntitySet="Jobs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Job_StatusType" Association="OSModel.FK_Job_StatusType">
+      <End Role="StatusType" EntitySet="StatusTypes" />
+      <End Role="Job" EntitySet="Jobs" />
+    </AssociationSet>
+    <EntitySet Name="Schools" EntityType="OSModel.School" />
+    <AssociationSet Name="FK_School_Area" Association="OSModel.FK_School_Area">
+      <End Role="Area" EntitySet="Areas" />
+      <End Role="School" EntitySet="Schools" />
+    </AssociationSet>
+    <AssociationSet Name="FK_School_City" Association="OSModel.FK_School_City">
+      <End Role="City" EntitySet="Cities" />
+      <End Role="School" EntitySet="Schools" />
+    </AssociationSet>
+    <AssociationSet Name="FK_School_Country" Association="OSModel.FK_School_Country">
+      <End Role="Country" EntitySet="Countries" />
+      <End Role="School" EntitySet="Schools" />
+    </AssociationSet>
+    <AssociationSet Name="FK_School_GenderType" Association="OSModel.FK_School_GenderType">
+      <End Role="GenderType" EntitySet="GenderTypes" />
+      <End Role="School" EntitySet="Schools" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Job_School" Association="OSModel.FK_Job_School">
+      <End Role="School" EntitySet="Schools" />
+      <End Role="Job" EntitySet="Jobs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_School_Location" Association="OSModel.FK_School_Location">
+      <End Role="Location" EntitySet="Locations" />
+      <End Role="School" EntitySet="Schools" />
+    </AssociationSet>
+    <AssociationSet Name="FK_School_CurriculaType_School" Association="OSModel.FK_School_CurriculaType_School">
+      <End Role="School" EntitySet="Schools" />
+      <End Role="School_CurriculaType" EntitySet="School_CurriculaType" />
+    </AssociationSet>
+    <AssociationSet Name="FK_School_SchoolType" Association="OSModel.FK_School_SchoolType">
+      <End Role="SchoolType" EntitySet="SchoolTypes" />
+      <End Role="School" EntitySet="Schools" />
+    </AssociationSet>
+    <AssociationSet Name="FK_School_SchoolType_School1" Association="OSModel.FK_School_SchoolType_School1">
+      <End Role="School" EntitySet="Schools" />
+      <End Role="School_SchoolType" EntitySet="School_SchoolType" />
+    </AssociationSet>
+    <AssociationSet Name="FK_School_Status" Association="OSModel.FK_School_Status">
+      <End Role="StatusType" EntitySet="StatusTypes" />
+      <End Role="School" EntitySet="Schools" />
+    </AssociationSet>
+    <AssociationSet Name="FK_School_Users" Association="OSModel.FK_School_Users">
+      <End Role="User" EntitySet="Users" />
+      <End Role="School" EntitySet="Schools" />
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="Job">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="School_Id" Type="Int64" />
+    <Property Name="Title" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="PostingLocation" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="SalaryFrom" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="SalaryTo" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="Skills" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="TotalPositions" Type="Int16" />
+    <Property Name="ContactNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ContactEmail" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="EducationType_Id" Type="Int16" />
+    <Property Name="JobShifType_Id" Type="Int16" />
+    <Property Name="JobType_Id" Type="Int16" />
+    <Property Name="JobCategory_Id" Type="Int16" />
+    <Property Name="Gender_Id" Type="Int16" />
+    <Property Name="JobCareerLevelType_Id" Type="Int16" />
+    <Property Name="MinimumExperience" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="PostingDate" Type="DateTime" Precision="0" />
+    <Property Name="ApplyBefore" Type="DateTime" Precision="0" />
+    <Property Name="StatusType_Id" Type="Int16" />
+    <NavigationProperty Name="EducationType" Relationship="OSModel.FK_Job_EducationType" FromRole="Job" ToRole="EducationType" />
+    <NavigationProperty Name="Gender" Relationship="OSModel.FK_Job_Gender" FromRole="Job" ToRole="Gender" />
+    <NavigationProperty Name="JobCareerLevelType" Relationship="OSModel.FK_Job_JobCareerLevelType" FromRole="Job" ToRole="JobCareerLevelType" />
+    <NavigationProperty Name="JobCategoryType" Relationship="OSModel.FK_Job_JobCategoryType" FromRole="Job" ToRole="JobCategoryType" />
+    <NavigationProperty Name="JobShiftType" Relationship="OSModel.FK_Job_JobShiftType" FromRole="Job" ToRole="JobShiftType" />
+    <NavigationProperty Name="JobType" Relationship="OSModel.FK_Job_JobType" FromRole="Job" ToRole="JobType" />
+    <NavigationProperty Name="StatusType" Relationship="OSModel.FK_Job_StatusType" FromRole="Job" ToRole="StatusType" />
+    <NavigationProperty Name="School" Relationship="OSModel.FK_Job_School" FromRole="Job" ToRole="School" />
+  </EntityType>
+  <Association Name="FK_Job_EducationType">
+    <End Type="OSModel.EducationType" Role="EducationType" Multiplicity="0..1" />
+    <End Type="OSModel.Job" Role="Job" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="EducationType">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Job">
+        <PropertyRef Name="EducationType_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Job_Gender">
+    <End Type="OSModel.Gender" Role="Gender" Multiplicity="0..1" />
+    <End Type="OSModel.Job" Role="Job" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Gender">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Job">
+        <PropertyRef Name="Gender_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Job_JobCareerLevelType">
+    <End Type="OSModel.JobCareerLevelType" Role="JobCareerLevelType" Multiplicity="0..1" />
+    <End Type="OSModel.Job" Role="Job" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="JobCareerLevelType">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Job">
+        <PropertyRef Name="JobCareerLevelType_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Job_JobCategoryType">
+    <End Type="OSModel.JobCategoryType" Role="JobCategoryType" Multiplicity="0..1" />
+    <End Type="OSModel.Job" Role="Job" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="JobCategoryType">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Job">
+        <PropertyRef Name="JobCategory_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Job_JobShiftType">
+    <End Type="OSModel.JobShiftType" Role="JobShiftType" Multiplicity="0..1" />
+    <End Type="OSModel.Job" Role="Job" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="JobShiftType">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Job">
+        <PropertyRef Name="JobShifType_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Job_JobType">
+    <End Type="OSModel.JobType" Role="JobType" Multiplicity="0..1" />
+    <End Type="OSModel.Job" Role="Job" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="JobType">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Job">
+        <PropertyRef Name="JobType_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Job_StatusType">
+    <End Type="OSModel.StatusType" Role="StatusType" Multiplicity="0..1" />
+    <End Type="OSModel.Job" Role="Job" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="StatusType">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Job">
+        <PropertyRef Name="StatusType_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="School">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SchoolName" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="PhoneNo" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Website" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Address" Type="String" Nullable="false" MaxLength="300" FixedLength="false" Unicode="false" />
+    <Property Name="GenderType_Id" Type="Int16" />
+    <Property Name="HeadBranch_Id" Type="Int64" />
+    <Property Name="Comments" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="RegistrationDate" Type="DateTime" Precision="3" />
+    <Property Name="ImagePath" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Country_Id" Type="Int64" />
+    <Property Name="City_Id" Type="Int64" />
+    <Property Name="Area_Id" Type="Int64" />
+    <Property Name="Location_Id" Type="Int64" />
+    <Property Name="user_Id" Type="Int64" />
+    <Property Name="StatusType_Id" Type="Int16" />
+    <Property Name="SchoolType_Id" Type="Int16" />
+    <NavigationProperty Name="Area" Relationship="OSModel.FK_School_Area" FromRole="School" ToRole="Area" />
+    <NavigationProperty Name="City" Relationship="OSModel.FK_School_City" FromRole="School" ToRole="City" />
+    <NavigationProperty Name="Country" Relationship="OSModel.FK_School_Country" FromRole="School" ToRole="Country" />
+    <NavigationProperty Name="GenderType" Relationship="OSModel.FK_School_GenderType" FromRole="School" ToRole="GenderType" />
+    <NavigationProperty Name="Jobs" Relationship="OSModel.FK_Job_School" FromRole="School" ToRole="Job" />
+    <NavigationProperty Name="Location" Relationship="OSModel.FK_School_Location" FromRole="School" ToRole="Location" />
+    <NavigationProperty Name="School_CurriculaType" Relationship="OSModel.FK_School_CurriculaType_School" FromRole="School" ToRole="School_CurriculaType" />
+    <NavigationProperty Name="SchoolType" Relationship="OSModel.FK_School_SchoolType" FromRole="School" ToRole="SchoolType" />
+    <NavigationProperty Name="School_SchoolType" Relationship="OSModel.FK_School_SchoolType_School1" FromRole="School" ToRole="School_SchoolType" />
+    <NavigationProperty Name="StatusType" Relationship="OSModel.FK_School_Status" FromRole="School" ToRole="StatusType" />
+    <NavigationProperty Name="User" Relationship="OSModel.FK_School_Users" FromRole="School" ToRole="User" />
+  </EntityType>
+  <Association Name="FK_School_Area">
+    <End Type="OSModel.Area" Role="Area" Multiplicity="0..1" />
+    <End Type="OSModel.School" Role="School" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Area">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="School">
+        <PropertyRef Name="Area_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_School_City">
+    <End Type="OSModel.City" Role="City" Multiplicity="0..1" />
+    <End Type="OSModel.School" Role="School" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="City">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="School">
+        <PropertyRef Name="City_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_School_Country">
+    <End Type="OSModel.Country" Role="Country" Multiplicity="0..1" />
+    <End Type="OSModel.School" Role="School" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Country">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="School">
+        <PropertyRef Name="Country_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_School_GenderType">
+    <End Type="OSModel.GenderType" Role="GenderType" Multiplicity="0..1" />
+    <End Type="OSModel.School" Role="School" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="GenderType">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="School">
+        <PropertyRef Name="GenderType_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Job_School">
+    <End Type="OSModel.School" Role="School" Multiplicity="0..1" />
+    <End Type="OSModel.Job" Role="Job" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="School">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Job">
+        <PropertyRef Name="School_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_School_Location">
+    <End Type="OSModel.Location" Role="Location" Multiplicity="0..1" />
+    <End Type="OSModel.School" Role="School" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Location">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="School">
+        <PropertyRef Name="Location_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_School_CurriculaType_School">
+    <End Type="OSModel.School" Role="School" Multiplicity="1" />
+    <End Type="OSModel.School_CurriculaType" Role="School_CurriculaType" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="School">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="School_CurriculaType">
+        <PropertyRef Name="School_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_School_SchoolType">
+    <End Type="OSModel.SchoolType" Role="SchoolType" Multiplicity="0..1" />
+    <End Type="OSModel.School" Role="School" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SchoolType">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="School">
+        <PropertyRef Name="SchoolType_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_School_SchoolType_School1">
+    <End Type="OSModel.School" Role="School" Multiplicity="0..1" />
+    <End Type="OSModel.School_SchoolType" Role="School_SchoolType" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="School">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="School_SchoolType">
+        <PropertyRef Name="School_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_School_Status">
+    <End Type="OSModel.StatusType" Role="StatusType" Multiplicity="0..1" />
+    <End Type="OSModel.School" Role="School" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="StatusType">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="School">
+        <PropertyRef Name="StatusType_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_School_Users">
+    <End Type="OSModel.User" Role="User" Multiplicity="0..1" />
+    <End Type="OSModel.School" Role="School" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="User">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="School">
+        <PropertyRef Name="user_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema>

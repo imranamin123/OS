@@ -1,0 +1,110 @@
+﻿@model IEnumerable<DTO.School>
+
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.SchoolName)
+        </th>
+        @*<th>
+                @Html.DisplayNameFor(model => model.PhoneNo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Email)
+            </th>*@
+        <th>
+            @Html.DisplayNameFor(model => model.Address)
+        </th>
+
+        @*<th>
+            @Html.DisplayNameFor(model => model.Website)
+        </th>
+        <th>
+                @Html.DisplayNameFor(model => model.HeadBranch_Id)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Comments)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.RegistrationDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Area.Title)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.City.Title)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Country.Title)
+            </th>*@
+        <th>
+            @*@Html.DisplayNameFor(model => model.GenderType.Title)*@
+            @Html.Label("Gender")
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Location.Title)
+        </th>
+        @*<th>
+                @Html.DisplayNameFor(model => model.StatusType.Title)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.User.username)
+            </th>*@
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.SchoolName)
+            </td>
+            @*<td>
+                    @Html.DisplayFor(modelItem => item.PhoneNo)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Email)
+                </td>*@
+            <td>
+                @Html.DisplayFor(modelItem => item.Address)
+            </td>
+            @*<td>
+                @Html.DisplayFor(modelItem => item.Website)
+            </td>*@
+            @*<td>
+                    @Html.DisplayFor(modelItem => item.HeadBranch_Id)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Comments)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.RegistrationDate)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Area.Title)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.City.Title)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Country.Title)
+                </td>*@
+            <td>
+                @Html.DisplayFor(modelItem => item.GenderType.Title)
+            </td>
+            @*<td>
+                    @Html.DisplayFor(modelItem => item.Location.Title)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.StatusType.Title)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.User.username)
+                </td>*@
+            <td>
+                @Html.ActionLink("Details", "SchoolSearchDetail", new { controller = "SchoolSearch", area = "Common", id = item.Id })
+            </td>
+        </tr>
+    }
+
+</table>
+

@@ -1,0 +1,169 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\OSMVC\\OS\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1540F77C-59CE-4ADF-B0AC-E652CB87DFD5}|OSMVCUI\\OSMVCUI.csproj|d:\\osmvc\\os\\osmvcui\\areas\\common\\views\\schoolsearch\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1540F77C-59CE-4ADF-B0AC-E652CB87DFD5}|OSMVCUI\\OSMVCUI.csproj|solutionrelative:osmvcui\\areas\\common\\views\\schoolsearch\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1540F77C-59CE-4ADF-B0AC-E652CB87DFD5}|OSMVCUI\\OSMVCUI.csproj|d:\\osmvc\\os\\osmvcui\\areas\\common\\views\\schoolsearch\\pv_schoolsearchlist.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1540F77C-59CE-4ADF-B0AC-E652CB87DFD5}|OSMVCUI\\OSMVCUI.csproj|solutionrelative:osmvcui\\areas\\common\\views\\schoolsearch\\pv_schoolsearchlist.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1540F77C-59CE-4ADF-B0AC-E652CB87DFD5}|OSMVCUI\\OSMVCUI.csproj|D:\\OSMVC\\OS\\osmvcui\\areas\\common\\controllers\\schoolsearchcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1540F77C-59CE-4ADF-B0AC-E652CB87DFD5}|OSMVCUI\\OSMVCUI.csproj|solutionrelative:osmvcui\\areas\\common\\controllers\\schoolsearchcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1540F77C-59CE-4ADF-B0AC-E652CB87DFD5}|OSMVCUI\\OSMVCUI.csproj|D:\\OSMVC\\OS\\osmvcui\\areas\\common\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1540F77C-59CE-4ADF-B0AC-E652CB87DFD5}|OSMVCUI\\OSMVCUI.csproj|solutionrelative:osmvcui\\areas\\common\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1540F77C-59CE-4ADF-B0AC-E652CB87DFD5}|OSMVCUI\\OSMVCUI.csproj|D:\\OSMVC\\OS\\osmvcui\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{1540F77C-59CE-4ADF-B0AC-E652CB87DFD5}|OSMVCUI\\OSMVCUI.csproj|solutionrelative:osmvcui\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1540F77C-59CE-4ADF-B0AC-E652CB87DFD5}|OSMVCUI\\OSMVCUI.csproj|D:\\OSMVC\\OS\\osmvcui\\areas\\security\\controllers\\logincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1540F77C-59CE-4ADF-B0AC-E652CB87DFD5}|OSMVCUI\\OSMVCUI.csproj|solutionrelative:osmvcui\\areas\\security\\controllers\\logincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1540F77C-59CE-4ADF-B0AC-E652CB87DFD5}|OSMVCUI\\OSMVCUI.csproj|D:\\OSMVC\\OS\\osmvcui\\areas\\security\\views\\login\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1540F77C-59CE-4ADF-B0AC-E652CB87DFD5}|OSMVCUI\\OSMVCUI.csproj|solutionrelative:osmvcui\\areas\\security\\views\\login\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1540F77C-59CE-4ADF-B0AC-E652CB87DFD5}|OSMVCUI\\OSMVCUI.csproj|D:\\OSMVC\\OS\\osmvcui\\areas\\common\\views\\schoolsearch\\schoolsearchdetail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1540F77C-59CE-4ADF-B0AC-E652CB87DFD5}|OSMVCUI\\OSMVCUI.csproj|solutionrelative:osmvcui\\areas\\common\\views\\schoolsearch\\schoolsearchdetail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1540F77C-59CE-4ADF-B0AC-E652CB87DFD5}|OSMVCUI\\OSMVCUI.csproj|D:\\OSMVC\\OS\\osmvcui\\areas\\user\\views\\userhome\\userhomecreate.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1540F77C-59CE-4ADF-B0AC-E652CB87DFD5}|OSMVCUI\\OSMVCUI.csproj|solutionrelative:osmvcui\\areas\\user\\views\\userhome\\userhomecreate.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "pv_SchoolSearchList.cshtml",
+              "DocumentMoniker": "D:\\OSMVC\\OS\\OSMVCUI\\Areas\\Common\\Views\\SchoolSearch\\pv_SchoolSearchList.cshtml",
+              "RelativeDocumentMoniker": "OSMVCUI\\Areas\\Common\\Views\\SchoolSearch\\pv_SchoolSearchList.cshtml",
+              "ToolTip": "D:\\OSMVC\\OS\\OSMVCUI\\Areas\\Common\\Views\\SchoolSearch\\pv_SchoolSearchList.cshtml",
+              "RelativeToolTip": "OSMVCUI\\Areas\\Common\\Views\\SchoolSearch\\pv_SchoolSearchList.cshtml",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAADoAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-19T14:44:22.697Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\OSMVC\\OS\\OSMVCUI\\Areas\\Common\\Views\\SchoolSearch\\Index.cshtml",
+              "RelativeDocumentMoniker": "OSMVCUI\\Areas\\Common\\Views\\SchoolSearch\\Index.cshtml",
+              "ToolTip": "D:\\OSMVC\\OS\\OSMVCUI\\Areas\\Common\\Views\\SchoolSearch\\Index.cshtml",
+              "RelativeToolTip": "OSMVCUI\\Areas\\Common\\Views\\SchoolSearch\\Index.cshtml",
+              "ViewState": "AgIAAOEBAAAAAAAAAAAvwLwBAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-18T14:24:48.637Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\OSMVC\\OS\\OSMVCUI\\Areas\\Security\\Views\\Login\\Index.cshtml",
+              "RelativeDocumentMoniker": "OSMVCUI\\Areas\\Security\\Views\\Login\\Index.cshtml",
+              "ToolTip": "D:\\OSMVC\\OS\\OSMVCUI\\Areas\\Security\\Views\\Login\\Index.cshtml",
+              "RelativeToolTip": "OSMVCUI\\Areas\\Security\\Views\\Login\\Index.cshtml",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-18T11:01:14.673Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "LoginController.cs",
+              "DocumentMoniker": "D:\\OSMVC\\OS\\OSMVCUI\\Areas\\Security\\Controllers\\LoginController.cs",
+              "RelativeDocumentMoniker": "OSMVCUI\\Areas\\Security\\Controllers\\LoginController.cs",
+              "ToolTip": "D:\\OSMVC\\OS\\OSMVCUI\\Areas\\Security\\Controllers\\LoginController.cs",
+              "RelativeToolTip": "OSMVCUI\\Areas\\Security\\Controllers\\LoginController.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAACMAAABsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-18T10:59:46.37Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "SchoolSearchDetail.cshtml",
+              "DocumentMoniker": "D:\\OSMVC\\OS\\OSMVCUI\\Areas\\Common\\Views\\SchoolSearch\\SchoolSearchDetail.cshtml",
+              "RelativeDocumentMoniker": "OSMVCUI\\Areas\\Common\\Views\\SchoolSearch\\SchoolSearchDetail.cshtml",
+              "ToolTip": "D:\\OSMVC\\OS\\OSMVCUI\\Areas\\Common\\Views\\SchoolSearch\\SchoolSearchDetail.cshtml",
+              "RelativeToolTip": "OSMVCUI\\Areas\\Common\\Views\\SchoolSearch\\SchoolSearchDetail.cshtml",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAABUAAABbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-18T10:18:43.382Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\OSMVC\\OS\\OSMVCUI\\Areas\\Common\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "OSMVCUI\\Areas\\Common\\Controllers\\HomeController.cs",
+              "ToolTip": "D:\\OSMVC\\OS\\OSMVCUI\\Areas\\Common\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "OSMVCUI\\Areas\\Common\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-18T10:17:55.43Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "SchoolSearchController.cs",
+              "DocumentMoniker": "D:\\OSMVC\\OS\\OSMVCUI\\Areas\\Common\\Controllers\\SchoolSearchController.cs",
+              "RelativeDocumentMoniker": "OSMVCUI\\Areas\\Common\\Controllers\\SchoolSearchController.cs",
+              "ToolTip": "D:\\OSMVC\\OS\\OSMVCUI\\Areas\\Common\\Controllers\\SchoolSearchController.cs",
+              "RelativeToolTip": "OSMVCUI\\Areas\\Common\\Controllers\\SchoolSearchController.cs",
+              "ViewState": "AgIAAE4AAAAAAAAAAAAAAGwAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-18T10:17:54.034Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Web.config",
+              "DocumentMoniker": "D:\\OSMVC\\OS\\OSMVCUI\\Web.config",
+              "RelativeDocumentMoniker": "OSMVCUI\\Web.config",
+              "ToolTip": "D:\\OSMVC\\OS\\OSMVCUI\\Web.config",
+              "RelativeToolTip": "OSMVCUI\\Web.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAB4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2025-08-18T10:14:24.999Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "UserHomeCreate.cshtml",
+              "DocumentMoniker": "D:\\OSMVC\\OS\\OSMVCUI\\Areas\\User\\Views\\UserHome\\UserHomeCreate.cshtml",
+              "RelativeDocumentMoniker": "OSMVCUI\\Areas\\User\\Views\\UserHome\\UserHomeCreate.cshtml",
+              "ToolTip": "D:\\OSMVC\\OS\\OSMVCUI\\Areas\\User\\Views\\UserHome\\UserHomeCreate.cshtml",
+              "RelativeToolTip": "OSMVCUI\\Areas\\User\\Views\\UserHome\\UserHomeCreate.cshtml",
+              "ViewState": "AgIAAHgAAAAAAAAAAAAAAJIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-06T07:26:30.625Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

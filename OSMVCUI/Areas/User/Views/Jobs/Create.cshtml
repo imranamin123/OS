@@ -1,0 +1,317 @@
+﻿@model DTO.Job
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Areas/User/Views/Shared/_Layout.cshtml";
+}
+
+<style type="text/css">
+    invisible {
+        display: none;
+    }
+</style>
+
+
+<!-- summernote -->
+<link href="~/V3/plugins/summernote/summernote-bs4.min.css" rel="stylesheet" />
+
+@if (TempData["Msg"] != null)
+{
+
+    <div class="alert alert-dismissible alert-info">
+        <button type="button" class="close" data-dismiss="alert">&times;</button>
+        <h4>@TempData["Msg"].ToString()</h4>
+    </div>
+}
+
+
+
+<div id="content">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>Job Form</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item active">Job Form</li>
+                    </ol>
+                </div>
+            </div>
+        </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <!-- left column -->
+                <div class="col-md-12">
+
+
+                    <!-- Horizontal Form -->
+                    <div class="card card-primary">
+                        <div class="card-header">
+                            <h3 class="card-title">Job</h3>
+                        </div>
+                        <!-- /.card-header -->
+                        <!-- form start -->
+                        @using (Html.BeginForm("Create", "jobs", FormMethod.Post, new { @id = "frm" } ))
+                        {
+                            @Html.AntiForgeryToken()
+
+                            @Html.HiddenFor(model => model.Id)
+                            @Html.HiddenFor(model => model.School_Id)
+                            @*@Html.HiddenFor(model => model.StatusType)*@
+
+
+
+                            <div class="card-body">
+                                <div class="form-group row">
+                                    <label for="inputEmail3" class="col-sm-2 col-form-label">ID</label>
+                                    <div class="col-sm-3">
+                                        @Html.EditorFor(model => model.Id, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                                        @Html.ValidationMessageFor(model => model.Id, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label for="Title" class="col-sm-2 col-form-label">Title</label>
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Title, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="Title" class="col-sm-2 col-form-label">Description</label>
+                                    <div class="col-md-10">
+                                        <textarea class="form-control text-box multi-line" id="Description" rows="5" name="Description" type="text" value="" title="">@Model.Description</textarea>
+                                        @*@Html.EditorFor(model => model.Description, new { htmlAttributes = new { @class = "form-control" } })*@
+                                        @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="PostingLocation" class="col-sm-2 col-form-label">Posting Location</label>
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.PostingLocation, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.PostingLocation, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="SalaryFrom" class="col-sm-2 col-form-label">Salary From</label>
+                                    <div class="col-md-4">
+                                        @Html.EditorFor(model => model.SalaryFrom, new { htmlAttributes = new { @class = "form-control integer text-right" } })
+                                        @Html.ValidationMessageFor(model => model.SalaryFrom, "", new { @class = "text-danger" })
+                                    </div>
+
+                                    <label for="SalaryTo" class="col-sm-2 col-form-label">Salary To</label>
+                                    <div class="col-md-4">
+                                        @Html.EditorFor(model => model.SalaryTo, new { htmlAttributes = new { @class = "form-control integer text-right" } })
+                                        @Html.ValidationMessageFor(model => model.SalaryTo, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+
+                                <div class="form-group row">
+
+                                    <label for="ContactNo" class="col-sm-2 col-form-label">Contact #</label>
+                                    <div class="col-md-4">
+                                        @Html.EditorFor(model => model.ContactNo, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.ContactNo, "", new { @class = "text-danger" })
+                                    </div>
+
+
+                                    <label for="ContactEmail" class="col-sm-2 col-form-label">Contact email</label>
+                                    <div class="col-md-4">
+                                        @Html.EditorFor(model => model.ContactEmail, new { htmlAttributes = new { @class = "form-control " } })
+                                        @Html.ValidationMessageFor(model => model.ContactEmail, "", new { @class = "text-danger" })
+                                    </div>
+
+                                </div>
+
+
+
+                                <div class="form-group row">
+                                    <label for="Skills" class="col-sm-2 col-form-label">Skills</label>
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Skills, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.Skills, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    @*@Html.LabelFor(model => model.TotalPositions, htmlAttributes: new { @class = "control-label col-md-2" })*@
+                                    <label for="TotalPositions" class="col-sm-2 col-form-label">Total Positions</label>
+                                    <div class="col-md-4">
+                                        @Html.EditorFor(model => model.TotalPositions, new { htmlAttributes = new { @class = "form-control integer text-right" } })
+                                        @Html.ValidationMessageFor(model => model.TotalPositions, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="EducationType_Id" class="col-sm-2 col-form-label">Education</label>
+                                    <div class="col-md-4">
+                                        @Html.DropDownListFor(model => model.EducationType_Id, new SelectList(Model.EducationTypeList, "Id", "Title"), "-- Select --", new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.EducationType_Id, "", new { @class = "text-danger" })
+                                    </div>
+
+                                    <label for="JobType_Id" class="col-sm-2 col-form-label">Job Type</label>
+                                    <div class="col-md-4">
+                                        @Html.DropDownListFor(model => model.JobType_Id, new SelectList(Model.JobTypeList, "Id", "Title"), "-- Select --", new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.JobType_Id, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+
+                                <div class="form-group row">
+                                    <label for="JobShifType_Id" class="col-sm-2 col-form-label">Job Shif</label>
+
+                                    <div class="col-md-4">
+                                        @Html.DropDownListFor(model => model.JobShifType_Id, new SelectList(Model.JobShiftTypeList, "Id", "Title"), "-- Select --", new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.JobShifType_Id, "", new { @class = "text-danger" })
+                                    </div>
+
+                                    <label for="JobCategory_Id" class="col-sm-2 col-form-label">Job Category</label>
+                                    @*@Html.LabelFor(model => model.JobCategory_Id, "Job Category", htmlAttributes: new { @class = "control-label col-md-2" })*@
+                                    <div class="col-md-4">
+                                        @Html.DropDownListFor(model => model.JobCategory_Id, new SelectList(Model.JobCategoryTypList, "Id", "Title"), "-- Select --", new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.JobCategory_Id, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="Gender" class="col-sm-2 col-form-label">Gender</label>
+                                    <div class="col-md-4">
+                                        @Html.DropDownListFor(model => model.Gender_Id, new SelectList(Model.GenderList, "Id", "Title"), "-- Select --", new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.Gender_Id, "", new { @class = "text-danger" })
+                                    </div>
+
+                                    <label for="JobCareerLevelType_Id" class="col-sm-2 col-form-label">Career Level</label>
+                                    <div class="col-md-4">
+                                        @Html.DropDownListFor(model => model.JobCareerLevelType_Id, new SelectList(Model.JobCareerLevelTypeList, "Id", "Title"), "-- Select --", new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.JobCareerLevelType_Id, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="MinimumExperience" class="col-sm-2 col-form-label">Experience</label>
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.MinimumExperience, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.MinimumExperience, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="PostingDate" class="control-label col-sm-2 PaddingTop-5">Posting Date</label>
+                                    <div class="col-sm-4">
+                                        <div class="input-group ">
+                                            <div class="input-group-addon">
+                                                <i class="fa fa-calendar"></i>
+                                            </div>
+                                            <input class="form-control dt text-box single-line valid" data-val="true" data-val-date="The field PostingDate must be a date."
+                                                   data-val-required="Posting date required" id="PostingDate" name="PostingDate" type="datetime" value='@Model.PostingDate.GetValueOrDefault(DateTime.Now).ToString("dd-MMM-yyyy")' title=""
+                                                   aria-describedby="PostingDate-error" aria-invalid="false">
+                                            @*@Html.EditorFor(model => model.PostingDate, new { htmlAttributes = new { @class = "form-control dt", @id = "PostingDate" } })*@
+                                        </div>
+                                        @Html.ValidationMessageFor(model => model.PostingDate, "", new { @class = "text-danger" })
+                                    </div>
+
+                                    <label for="ApplyBefore" class="control-label col-sm-2 PaddingTop-5">Apply Before</label>
+                                    <div class="col-sm-4">
+                                        <div class="input-group ">
+                                            <div class="input-group-addon">
+                                                <i class="fa fa-calendar"></i>
+                                            </div>
+                                            <input class="form-control dt text-box single-line valid" data-val="true" data-val-date="The field PostingDate must be a date."
+                                                   data-val-required="Posting date required" id="ApplyBefore" name="ApplyBefore" type="datetime" value='@Model.ApplyBefore.GetValueOrDefault(DateTime.Now).ToString("dd-MMM-yyyy")' title=""
+                                                   aria-describedby="PostingDate-error" aria-invalid="false">
+
+                                            @*@Html.EditorFor(model => model.ApplyBefore, new { htmlAttributes = new { @class = "form-control dt", @id = "ApplyBefore" } })*@
+                                        </div>
+                                        @Html.ValidationMessageFor(model => model.ApplyBefore, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="StatusType_Id" class="col-sm-2 col-form-label">Status</label>
+                                    <div class="col-md-4">
+                                        @Html.DropDownListFor(model => model.StatusType_Id, new SelectList(Model.StatusTypeList, "Id", "Title"), "-- Select --", new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.StatusType_Id, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <!-- /.card-body -->
+                            <div class="card-footer">
+                                <div class="form-group col-sm-12 marginTop-10">
+                                    <div class="col-sm-6">
+
+                                        <a href="/User/Jobs/Index" class="btn btn-info ">Back to List</a>
+                                        @*<a href="/Admin/Country/Edit/0" class="btn btn-success">Add</a>*@
+                                        <a href="#" class="btn btn-danger " onclick="location.reload();">Cancel</a>
+                                        <input type="submit" value="Save" class="btn btn-primary" />
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        }
+
+
+                    </div>
+                    <!-- Horizontal Form -->
+                </div>
+                <!--/.col (left) -->
+            </div>
+            <!-- /.row -->
+        </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- /.content -->
+</div>
+
+
+@section Scripts {
+    <script src="~/V3/plugins/summernote/summernote-bs4.min.js"></script>
+    <script>
+
+        $(function () {
+
+            $('#frm').submit(function (e) {
+                $('#btnSave').attr('disabled', true);
+            });
+
+            // Summernote
+            $('#Description').summernote({
+                height: 200,
+                callbacks: {
+                    onKeydown: function (e) {
+                        if (e.keyCode === 13) { // Enter key
+                            e.preventDefault();
+                            document.execCommand('insertLineBreak'); // or insert <br>
+                        }
+                    }
+                }
+            });
+        });
+
+        //jQuery.noConflict();
+        $('.dt').datepicker({
+            autoclose: true,
+            orientation: "bottom auto",  // Forces the datepicker to open downward
+            format: 'dd-M-yyyy',
+        });
+        // $('.dt').val("");
+
+
+
+    </script>
+}
+
+

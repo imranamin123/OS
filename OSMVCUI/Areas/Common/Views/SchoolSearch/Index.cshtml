@@ -1,0 +1,535 @@
+﻿@model IEnumerable<DTO.School>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Common/Views/Shared/_Layout.cshtml";
+
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<!-- jQuery -->
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+
+<!-- DataTables CSS -->
+<link href="~/css/jquery.dataTables.min.css" rel="stylesheet" />
+
+<!-- DataTables JS -->
+<script src="~/js/jquery.dataTables.min.js"></script>
+
+
+
+<h2>School Search</h2>
+
+@if (TempData["Msg"] != null)
+{
+    <div class="alert alert-dismissible alert-info">
+        <button type="button" class="close" data-dismiss="alert">&times;</button>
+        <h4>@TempData["Msg"].ToString()</h4>
+    </div>
+}
+
+<div class="hero">
+    <div class="container">
+        <h1>Search School</h1>
+        @*<p>Search any school of your desired location</p>*@
+    </div>
+
+    <!-- Search Bar Section -->
+    <div class="container my-3 d-flex justify-content-center">
+        <div class="d-flex flex-column flex-md-row align-items-center gap-2 px-3 py-2 bg-white rounded-pill shadow-sm" style="max-width: max-content;max-height:33px;">
+            <input type="text"
+                   class="form-control border-0"
+                   id="searchInput"
+                   placeholder="School Name..."
+                   style="width: 220px; border-radius: 50px; font-size: 0.9rem; outline: none;" />
+            @*<div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-geo-alt text-muted"></i>
+                    <select class="form-select border-0" id="searchInput" style="width: 140px; border-radius: 50px; font-size: 0.9rem; margin-bottom: 0px;">
+                        <option selected>Select One</option>
+                        <option value="1">Karachi</option>
+                        <option value="2">Lahore</option>
+                        <option value="3">Islamabad</option>
+                    </select>
+                </div>*@
+            <button class="btn btn-primary rounded-pill px-3 py-1" id="search" style="font-size: 0.9rem;">
+                Find Schools
+            </button>
+        </div>
+    </div>
+    <div class="wave"></div>
+</div>
+
+<div class="container mt-5">
+    <div class="row">
+        <!-- Filters (20%) -->
+        <div class="col-md-3 col-lg-2 mb-4">
+            <div class="filter-box d-flex flex-column justify-content-between">
+                <div>
+                    <div class="filter-title">Filters</div>
+
+                    <div class="mb-2">
+                        <select id="CountryId" class="form-select" style="padding-left:2px;font-size:12px;"></select>
+
+                        @*<select class="form-select" id="countryFilter">
+                                <option selected="" disabled="">Select Country</option>
+                                <option value="Pakistan">Pakistan</option>
+                                <option value="India">India</option>
+                                <option value="UAE">UAE</option>
+                            </select>*@
+
+                    </div>
+
+                    <div class="mb-2">
+                        <select id="CityId" class="form-select" style="padding-left:2px;font-size:12px;"></select>
+                        @*<select class="form-select" id="cityFilter">
+                                <option selected="" disabled="">Select City</option>
+                                <option value="Lahore">Lahore</option>
+                                <option value="Karachi">Karachi</option>
+                                <option value="Islamabad">Islamabad</option>
+                            </select>*@
+                    </div>
+
+                    <div class="mb-2">
+                        <select id="AreaId" class="form-select" style="padding-left:2px;font-size:12px;"></select>
+                        @*<select class="form-select" id="areaFilter">
+                                <option selected="" disabled="">Select Area</option>
+                                <option value="DHA">DHA</option>
+                                <option value="Gulberg">Gulberg</option>
+                                <option value="Model Town">Model Town</option>
+                            </select>*@
+                    </div>
+
+                    <div class="mb-3">
+                        <select id="LocationId" class="form-select" style="padding-left:2px;font-size:12px;"></select>
+                        @*<select class="form-select" id="locationFilter">
+                                <option selected="" disabled="">Select Location</option>
+                                <option value="Near Park">Near Park</option>
+                                <option value="Main Road">Main Road</option>
+                                <option value="Inside Colony">Inside Colony</option>
+                            </select>*@
+                    </div>
+
+                    <div class="mb-3">
+                        <select id="SchoolTypeId" class="form-select" style="padding-left:2px;font-size:12px;"></select>
+                    </div>
+                </div>
+
+                @*<div class="mt-auto">
+                        <button class="btn btn-primary w-100 mt-3">Filter Schools</button>
+                    </div>*@
+            </div>
+        </div>
+
+
+
+        <!-- Card Area (50%) -->
+        <div class="col-md-6 col-lg-6 mb-4">
+            <div class="cardContainer" id="data">
+                @*school list here*@
+
+            </div>
+
+            @*<nav class="mt-4">
+                    <ul class="pagination justify-content-center" id="pagination"><li class="page-item active"><a class="page-link" href="#">1</a></li><li class="page-item "><a class="page-link" href="#">2</a></li><li class="page-item "><a class="page-link" href="#">3</a></li></ul>
+                </nav>*@
+        </div>
+
+        <!-- Ads (30%) -->
+        <div class="col-md-3 col-lg-4">
+            <div class="p-4 bg-white shadow-sm rounded">
+                <h5 class="text-center text-muted mb-4"></h5>
+
+                <!-- Mock Ad 1 -->
+                <div class="mb-4 border rounded shadow-sm p-3 bg-light">
+                    <small class="text-muted d-block mb-1">Sponsored</small>
+                    <a onclick="showImage(this);" style="cursor:pointer;" class="text-decoration-none text-dark">
+                        <div class="ad-img-container">
+                            @*<img src="https://picsum.photos/300/150?random=1" class="ad-img rounded mb-2" alt="Ad Banner">*@
+                            <img src="~/Images/SchoolsSearchPageAdds/BestMobile2.png" class="ad-img rounded mb-2" alt="Ad Banner">
+                        </div>
+                        <h6 class="mb-1">Top-Rated Stationary Shop Near You</h6>
+                        <p class="mb-0 text-muted small">Visit today and get best discounts!</p>
+                    </a>
+                </div>
+
+                <!-- Mock Ad 2 -->
+                <div class="mb-4 border rounded shadow-sm p-3 bg-light">
+                    <small class="text-muted d-block mb-1">Advertisement</small>
+                    <a href="#" target="_blank" class="text-decoration-none text-dark">
+                        <div class="ad-img-container">
+                            <img src="https://picsum.photos/300/150?random=2" class="ad-img rounded mb-2" alt="Ad Banner">
+                        </div>
+                        <h6 class="mb-1">Buy School Supplies Online</h6>
+                        <p class="mb-0 text-muted small">Back-to-school kits, uniforms &amp; more. Fast delivery.</p>
+                    </a>
+                </div>
+
+                <!-- Mock Ad 3 -->
+                <div class="mb-4 border rounded shadow-sm p-3 bg-light">
+                    <small class="text-muted d-block mb-1">Advertisement</small>
+                    <a href="#" target="_blank" class="text-decoration-none text-dark">
+                        <div class="ad-img-container">
+                            <img src="https://picsum.photos/300/150?random=1" class="ad-img rounded mb-2" alt="Ad Banner">
+                        </div>
+                        <h6 class="mb-1">Buy School Supplies Online</h6>
+                        <p class="mb-0 text-muted small">Back-to-school kits, uniforms &amp; more. Fast delivery.</p>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+
+    </div>
+</div>
+
+<input type="button" class="btn btn-primary" value="Reset" style="float:left; display:none;" onclick="resetSearch();" />
+<br />
+
+
+<div id="attachmentModel" class="modal fade bs-model-lg" tabindex="-1" role="dialog">
+    @*<div class="modal-dialog" style="width: 628px;">*@
+    <div class="modal-dialog" ">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            @*<div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>*@
+            <div class="modal-body" id="cont">
+                <object id="obj"></object>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+
+<script id="myscript">
+    $().ready(function () {
+        $("#tblTable").DataTable();
+
+        fillCountries();
+        fillSchoolTypes();
+       // loadCriteria();
+        $("#CountryId").change(function (event) {
+            //if ($("#CountryId").val() > 0) {
+                clearDropdowns("CountryId");
+                fillCities();
+            //}
+        });
+
+        $("#CityId").change(function (event) {
+            //if ($("#CityId").val() > 0) {
+                clearDropdowns("CityId");
+                fillAreas();
+
+            //}
+        });
+
+        $("#AreaId").change(function (event) {
+            //if ($("#AreaId").val() > 0) {
+                clearDropdowns("AreaId");
+                fillLocations();
+           // }
+        });
+
+        $("#LocationId").change(function (event) {
+           // if ($("#LocationId").val() > 0) {
+                clearDropdowns("LocationId");
+                fillSchoolList();
+           // }
+        });
+
+        $("#SchoolTypeId").change(function (event) {
+
+            fillSchoolList();
+        });
+
+        $("#search").click(function () {
+
+            fillSchoolListByName();
+        });
+
+    });
+
+    function showImage(obj) {
+
+        debugger;
+
+        var filePath = $(obj).find('img').css('width','400px').css('heght','auto').attr("src");
+
+        var obj = "<object id='obj' width='300px' height='200px' data='" + filePath + "'></object>"
+        $("#cont").html(filePath);
+        $("#cont").html(obj);
+        $('#attachmentModel').modal('show');
+    }
+
+    function resetSearch()
+    {
+        $("#CountryId").html("");
+        $("#CityId").html("");
+        $("#AreaId").html("");
+        $("#LocationId").html("");
+        fillCountries();
+    }
+
+    function clearDropdowns(dropdown)
+    {
+        switch(dropdown)
+        {
+            case "CountryId":
+                $("#CityId").html("");
+                $("#AreaId").html("");
+                $("#LocationId").html("");
+                break;
+            case "CityId":
+                $("#AreaId").html("");
+                $("#LocationId").html("");
+                break;
+            case "AreaId":
+                $("#LocationId").html("");
+                break;
+        }
+    }
+
+
+
+    function fillSchoolTypes() {
+
+
+        $.ajax({
+
+            type: "GET",
+            url: "/Admin/AdminHome/GetSchoolTypeSelectList",
+            traditional: true,
+            async: false,
+            data: {  },
+            success: function (data) {
+
+                $("#SchoolTypeId").html(data);
+                /*$("#CountryId").prepend("<option>-- Select -- </option>");*/
+                $('#SchoolTypeId option:eq(0)').prop('selected', true);
+
+;            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                alert(errorThrown);
+            }
+        });
+}
+
+    function fillCountries() {
+
+        $.ajax({
+            type: "GET",
+
+            url: "@Url.Action("GetCountrySelectList", new { controller ="Country", area="Admin"})",
+            traditional: true,
+            async: false,
+            data: {  },
+            success: function (data) {
+
+                $("#CountryId").html(data);
+                /*$("#CountryId").prepend("<option>-- Select -- </option>");*/
+                if (searchByName == false) {
+                    $('#CountryId option:eq(1)').prop('selected', true);
+                    fillCities();
+                    fillSchoolList();
+                }
+            },
+            error: function () {
+                alert("Error");
+            }
+        });
+    }
+
+    function fillCities() {
+
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("GetCitySelectList", new { controller ="City", area="Admin"})",
+            async: false,
+            traditional: true,
+            data: { id: $("#CountryId").val() },
+            success: function (data) {
+
+                $("#CityId").html(data);
+                /*$("#CityId").prepend("<option>-- Select -- </option>");*/
+                //$('#CityId option:eq(1)').prop('selected', true);
+                $('#CityId').val("1").trigger('change');
+
+                fillAreas();
+                fillSchoolList();
+            },
+
+            error: function () {
+                alert("Error");
+            }
+        });
+    }
+
+    function fillAreas() {
+
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("GetAreaSelectList", new {controller="Area", area = "Admin"})",
+            traditional: true,
+            data: { id: $("#CityId").val() },
+            success: function (data) {
+
+                $("#AreaId").html(data);
+                /*$("#AreaId").prepend("<option>-- Select -- </option>");*/
+                $('#AreaId option:eq(0)').prop('selected', true);
+                //$("#lnkCreate").attr("href", "/Admin/Location/Create/" + $('#AreaId').val());
+                fillLocations();
+                fillSchoolList();
+            },
+
+            error: function () {
+                alert("Error");
+
+            }
+        });
+    }
+
+    function fillLocations() {
+
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("GetLocationSelectList", new { controller = "Location", area = "Admin" })",
+            traditional: true,
+            data: { id: $("#AreaId").val() },
+            success: function (data) {
+                $("#LocationId").html(data);
+                /*$("#LocationId").prepend("<option>-- Select -- </option>");*/
+                $('#LocationId option:eq(0)').prop('selected', true);
+
+                fillSchoolList();
+
+                //$("#data").html(data);
+            },
+
+            error: function () {
+                alert("Error");
+
+            }
+        });
+    }
+
+    var searchByName = false;
+
+    function fillSchoolListByName() {
+        $.ajax({
+          type: "GET",
+          url: "@Url.Action("GetSchoolSearchListByName", new { controller = "SchoolSearch", area = "Common" })",
+          traditional: true,
+            data: { schoolName: $("#searchInput").val()},
+          success: function (data) {
+
+              $("#data").html(data);
+              searchByName = true;
+              resetSearch();
+          },
+          error: function () {
+              alert("Error");
+          }
+        });
+      }
+
+
+    function fillSchoolList() {
+
+        $('#tblTable').DataTable({
+            "processing": true,       // Show processing indicator
+            "serverSide": true,       // Enable server-side mode
+            "ajax": {
+                "url": "/YourController/GetData", // Server endpoint
+                "type": "POST"                    // Or GET
+            },
+            "columns": [
+                { "data": "Id" },
+                { "data": "Name" },
+                { "data": "Email" },
+                { "data": "CreatedDate" }
+            ]
+        });
+
+         $.ajax({
+             type: "GET",
+             url: "@Url.Action("GetSchoolSearchList", new { controller = "SchoolSearch", area = "Common" })",
+             traditional: true,
+             data: {
+                 countryId: $("#CountryId").val(),
+                 cityId: $("#CityId").val(),
+                 areaId: $("#AreaId").val(),
+                 locationId: $("#LocationId").val(),
+                 SchoolTypeId: $("#SchoolTypeId").val(),
+                 schoolName: $("#searchInput").val()
+                 },
+             success: function (data) {
+
+                 $("#data").html(data)
+
+             },
+             error: function () {
+                 alert("Error");
+             }
+         });
+     }
+    @*function fillSchoolList() {
+
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("GetSchoolSearchList", new { controller = "SchoolSearch", area = "Common" })",
+            traditional: true,
+            data: {
+                countryId: $("#CountryId").val(),
+                cityId: $("#CityId").val(),
+                areaId: $("#AreaId").val(),
+                locationId: $("#LocationId").val(),
+                SchoolTypeId: $("#SchoolTypeId").val(),
+                schoolName: $("#searchInput").val()
+                },
+            success: function (data) {
+
+                $("#data").html(data)
+
+            },
+            error: function () {
+                alert("Error");
+            }
+        });
+    }*@
+
+    function loadCriteria() {
+        $('#CountryId option:eq(1)').prop('selected', true).trigger("change");
+        fillCities();
+        $('#CityId option:eq(1)').prop('selected', true).trigger("change");
+    }
+
+    $(document).ready(function () {
+
+        $('#example').DataTable();
+    });
+
+    var input = document.getElementById("searchInput");
+    input.addEventListener("keypress", function (event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            document.getElementById("search").click();
+        }
+    });
+</script>
+
+<div id="data">
+    @*  @Html.Partial("pv_SchoolSearchList", Model)*@
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+@section Scripts {
+}

@@ -1,0 +1,104 @@
+F:\Projects\OSMVC\DTO\bin\Debug\DTO.dll.config
+F:\Projects\OSMVC\DTO\bin\Debug\DTO.dll
+F:\Projects\OSMVC\DTO\bin\Debug\DTO.pdb
+F:\Projects\OSMVC\DTO\bin\Debug\EntityFramework.dll
+F:\Projects\OSMVC\DTO\bin\Debug\EntityFramework.SqlServer.dll
+F:\Projects\OSMVC\DTO\bin\Debug\EntityFramework.xml
+F:\Projects\OSMVC\DTO\bin\Debug\EntityFramework.SqlServer.xml
+F:\Projects\OSMVC\DTO\obj\Debug\DTO.csprojResolveAssemblyReference.cache
+F:\Projects\OSMVC\DTO\obj\Debug\DTO.dll
+F:\Projects\OSMVC\DTO\obj\Debug\DTO.pdb
+D:\New folder\OS\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC\DTO\bin\Debug\DTO.dll.config
+D:\New folder\OS\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC\DTO\bin\Debug\DTO.dll
+D:\New folder\OS\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC\DTO\bin\Debug\DTO.pdb
+D:\New folder\OS\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC\DTO\bin\Debug\EntityFramework.dll
+D:\New folder\OS\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC\DTO\bin\Debug\EntityFramework.SqlServer.dll
+D:\New folder\OS\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC\DTO\bin\Debug\EntityFramework.xml
+D:\New folder\OS\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC\DTO\bin\Debug\EntityFramework.SqlServer.xml
+D:\New folder\OS\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC\DTO\obj\Debug\DTO.csproj.AssemblyReference.cache
+D:\New folder\OS\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC\DTO\obj\Debug\DTO.csproj.CoreCompileInputs.cache
+D:\New folder\OS\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC\DTO\obj\Debug\DTO.csproj.Up2Date
+D:\New folder\OS\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC\DTO\obj\Debug\DTO.dll
+D:\New folder\OS\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC\DTO\obj\Debug\DTO.pdb
+D:\V3\OSMVC\DTO\bin\Debug\DTO.dll.config
+D:\V3\OSMVC\DTO\bin\Debug\DTO.dll
+D:\V3\OSMVC\DTO\bin\Debug\DTO.pdb
+D:\V3\OSMVC\DTO\bin\Debug\EntityFramework.dll
+D:\V3\OSMVC\DTO\bin\Debug\EntityFramework.SqlServer.dll
+D:\V3\OSMVC\DTO\bin\Debug\EntityFramework.xml
+D:\V3\OSMVC\DTO\bin\Debug\EntityFramework.SqlServer.xml
+D:\V3\OSMVC\DTO\obj\Debug\DTO.csproj.AssemblyReference.cache
+D:\V3\OSMVC\DTO\obj\Debug\DTO.csproj.CoreCompileInputs.cache
+D:\V3\OSMVC\DTO\obj\Debug\DTO.csproj.Up2Date
+D:\V3\OSMVC\DTO\obj\Debug\DTO.dll
+D:\V3\OSMVC\DTO\obj\Debug\DTO.pdb
+D:\OSMVC\V3\OSMVC\DTO\bin\Debug\DTO.dll.config
+D:\OSMVC\V3\OSMVC\DTO\bin\Debug\DTO.dll
+D:\OSMVC\V3\OSMVC\DTO\bin\Debug\DTO.pdb
+D:\OSMVC\V3\OSMVC\DTO\bin\Debug\EntityFramework.dll
+D:\OSMVC\V3\OSMVC\DTO\bin\Debug\EntityFramework.SqlServer.dll
+D:\OSMVC\V3\OSMVC\DTO\bin\Debug\EntityFramework.xml
+D:\OSMVC\V3\OSMVC\DTO\bin\Debug\EntityFramework.SqlServer.xml
+D:\OSMVC\V3\OSMVC\DTO\obj\Debug\DTO.csproj.AssemblyReference.cache
+D:\OSMVC\V3\OSMVC\DTO\obj\Debug\DTO.csproj.CoreCompileInputs.cache
+D:\OSMVC\V3\OSMVC\DTO\obj\Debug\DTO.csproj.Up2Date
+D:\OSMVC\V3\OSMVC\DTO\obj\Debug\DTO.dll
+D:\OSMVC\V3\OSMVC\DTO\obj\Debug\DTO.pdb
+E:\Projects\OSMVC UI\DTO\bin\Debug\DTO.dll.config
+E:\Projects\OSMVC UI\DTO\bin\Debug\DTO.dll
+E:\Projects\OSMVC UI\DTO\bin\Debug\DTO.pdb
+E:\Projects\OSMVC UI\DTO\bin\Debug\EntityFramework.dll
+E:\Projects\OSMVC UI\DTO\bin\Debug\EntityFramework.SqlServer.dll
+E:\Projects\OSMVC UI\DTO\bin\Debug\EntityFramework.xml
+E:\Projects\OSMVC UI\DTO\bin\Debug\EntityFramework.SqlServer.xml
+E:\Projects\OSMVC UI\DTO\obj\Debug\DTO.csproj.AssemblyReference.cache
+E:\Projects\OSMVC UI\DTO\obj\Debug\DTO.csproj.CoreCompileInputs.cache
+E:\Projects\OSMVC UI\DTO\obj\Debug\DTO.csproj.Up2Date
+E:\Projects\OSMVC UI\DTO\obj\Debug\DTO.dll
+E:\Projects\OSMVC UI\DTO\obj\Debug\DTO.pdb
+D:\OS\DTO\bin\Debug\DTO.dll.config
+D:\OS\DTO\bin\Debug\DTO.dll
+D:\OS\DTO\bin\Debug\DTO.pdb
+D:\OS\DTO\bin\Debug\EntityFramework.dll
+D:\OS\DTO\bin\Debug\EntityFramework.SqlServer.dll
+D:\OS\DTO\bin\Debug\EntityFramework.xml
+D:\OS\DTO\bin\Debug\EntityFramework.SqlServer.xml
+D:\OS\DTO\obj\Debug\DTO.csproj.AssemblyReference.cache
+D:\OS\DTO\obj\Debug\DTO.csproj.CoreCompileInputs.cache
+D:\OS\DTO\obj\Debug\DTO.csproj.Up2Date
+D:\OS\DTO\obj\Debug\DTO.dll
+D:\OS\DTO\obj\Debug\DTO.pdb
+D:\OS\DTO\bin\Debug\System.Web.Mvc.dll
+D:\OS\DTO\bin\Debug\System.Web.Razor.dll
+D:\OS\DTO\bin\Debug\System.Web.WebPages.Razor.dll
+D:\OS\DTO\bin\Debug\System.Web.WebPages.dll
+D:\OS\DTO\bin\Debug\Microsoft.Web.Infrastructure.dll
+D:\OS\DTO\bin\Debug\System.Web.WebPages.Deployment.dll
+D:\OS\DTO\bin\Debug\System.Web.Mvc.xml
+D:\OS\DTO\bin\Debug\System.Web.Razor.xml
+D:\OS\DTO\bin\Debug\System.Web.WebPages.Razor.xml
+D:\OS\DTO\bin\Debug\System.Web.WebPages.xml
+D:\OS\DTO\bin\Debug\System.Web.WebPages.Deployment.xml
+D:\OSMVC\OS\DTO\obj\Debug\DTO.csproj.AssemblyReference.cache
+D:\OSMVC\OS\DTO\obj\Debug\DTO.csproj.CoreCompileInputs.cache
+D:\OSMVC\OS\DTO\bin\Debug\DTO.dll.config
+D:\OSMVC\OS\DTO\bin\Debug\DTO.dll
+D:\OSMVC\OS\DTO\bin\Debug\DTO.pdb
+D:\OSMVC\OS\DTO\bin\Debug\EntityFramework.dll
+D:\OSMVC\OS\DTO\bin\Debug\EntityFramework.SqlServer.dll
+D:\OSMVC\OS\DTO\bin\Debug\System.Web.Mvc.dll
+D:\OSMVC\OS\DTO\bin\Debug\System.Web.Razor.dll
+D:\OSMVC\OS\DTO\bin\Debug\System.Web.WebPages.Razor.dll
+D:\OSMVC\OS\DTO\bin\Debug\System.Web.WebPages.dll
+D:\OSMVC\OS\DTO\bin\Debug\Microsoft.Web.Infrastructure.dll
+D:\OSMVC\OS\DTO\bin\Debug\System.Web.WebPages.Deployment.dll
+D:\OSMVC\OS\DTO\bin\Debug\EntityFramework.xml
+D:\OSMVC\OS\DTO\bin\Debug\EntityFramework.SqlServer.xml
+D:\OSMVC\OS\DTO\obj\Debug\DTO.csproj.Up2Date
+D:\OSMVC\OS\DTO\obj\Debug\DTO.dll
+D:\OSMVC\OS\DTO\obj\Debug\DTO.pdb
+D:\OSMVC\OS\DTO\bin\Debug\System.Web.Mvc.xml
+D:\OSMVC\OS\DTO\bin\Debug\System.Web.Razor.xml
+D:\OSMVC\OS\DTO\bin\Debug\System.Web.WebPages.Razor.xml
+D:\OSMVC\OS\DTO\bin\Debug\System.Web.WebPages.xml
+D:\OSMVC\OS\DTO\bin\Debug\System.Web.WebPages.Deployment.xml

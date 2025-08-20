@@ -1,0 +1,269 @@
+﻿@model IEnumerable<DTO.School>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<!-- jQuery -->
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+
+<!-- DataTables CSS -->
+<link href="~/css/jquery.dataTables.min.css" rel="stylesheet" />
+
+<!-- DataTables JS -->
+<script src="~/js/jquery.dataTables.min.js"></script>
+
+
+<div id="content">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>Manage Schools</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item active">DataTables</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <!-- /.container-fluid -->
+        <!--</section>-->
+        @if (TempData["Msg"] != null)
+        {
+
+            <div class="alert alert-success alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert">&times;</button>
+                <h4>@TempData["Msg"].ToString()</h4>
+            </div>
+
+            @*<div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <strong>Holy guacamole!</strong> You should check in on some of those fields below.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>*@
+        }
+
+        <!-- Search content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <!-- left column -->
+                    <div class="col-md-12">
+
+                        <!-- Horizontal Form -->
+                        <div class="card card-primary">
+
+                            <!-- /.card-body -->
+
+                        </div>
+                        <!-- /.card -->
+                    </div>
+                    <!--/.col (left) -->
+                </div>
+                <!-- /.row -->
+            </div><!-- /.container-fluid -->
+        </section>
+
+        <!-- /.content -->
+        <!-- List content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            @*<div class="card-header">
+                                    <h3 class="card-title">Areas</h3>
+                                </div>*@
+                            <!-- /.card-header -->
+                            <div class="card-body">
+                                <div id="example2_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                                    <div class="row">
+                                        <div class="col-sm-12 col-md-6"></div><div class="col-sm-12 col-md-6"></div>
+                                    </div><div class="row">
+                                              <div class="col-sm-12">
+                                                  <a href="/User/UserHome/UserHomeEditAdmin" class="btn btn-primary">Add School</a>
+                                                  <br />
+                                                  <div id="ApproveSchoolsList">
+
+
+                                                      <ul class="nav nav-pills table-bordered" style="padding:12px;">
+
+                                                          <li style="margin-right: 10px; padding-top: 7px;">@Html.ActionLink("All", "ApproveSchoolsList", new { status = 0 })</li>
+                                                          <li style="padding-right: 10px; padding-top: 7px;"> @Html.ActionLink("Pending", "ApproveSchoolsList", new { status = 1 })</li>
+                                                          <li style="padding-right: 10px; padding-top: 7px;"> @Html.ActionLink("Accepted", "ApproveSchoolsList", new { status = 2 })</li>
+                                                          <li style="padding-right: 10px; padding-top: 7px;"> @Html.ActionLink("Rejected", "ApproveSchoolsList", new { status = 3 })</li>
+
+                                                          <li></li>
+
+                                                          @if (ViewBag.Status == 0)
+                                                          {
+                                                              <li class="selected btn btn-primary" style="width: 100px;">All</li>
+                                                          }
+                                                          @if (ViewBag.Status == 1)//pending
+                                                          {
+                                                              <li class="selected btn btn-primary" style="width: 100px;"> Pending</li>
+                                                          }
+                                                          @if (ViewBag.Status == 2)// Accepted
+                                                          {
+                                                              <li class="selected btn btn-primary" style="width: 100px;"> Accepted</li>
+                                                          }
+                                                          @if (ViewBag.Status == 3)//Rejected
+                                                          {
+                                                              <li class="selected  btn btn-primary" style="width: 100px;"> Rejected</li>
+                                                          }
+
+                                                          @*@if (ViewBag.Status == 0)
+                {
+                    <li class="selected nav-link btn btn-primary">@Html.ActionLink("All", "Index", new { status = 0 })</li>
+                }
+                else
+                {
+                    <li>@Html.ActionLink("All", "Index", new { status = 0, @class = "nav-link btn btn-primary" })</li>
+                }
+                @if (ViewBag.Status == 1)//pending
+                {
+                    <li class="selected btn btn-primary"> @Html.ActionLink("Pending", "Index", new { status = 1 })</li>
+                }
+                else
+                {
+                    <li> @Html.ActionLink("Pending", "Index", new { status = 1, @class = "nav-link btn btn-primary" })</li>
+                }
+                @if (ViewBag.Status == 2)// Accepted
+                {
+                    <li class="selected btn btn-primary"> @Html.ActionLink("Accepted", "Index", new { status = 2 })</li>
+                }
+                else
+                {
+                    <li> @Html.ActionLink("Accepted", "Index", new { status = 2, @class = "btn btn btn-primary" })</li>
+                }
+                @if (ViewBag.Status == 3)//Rejected
+                {
+                    <li class="selected  btn btn-primary"> @Html.ActionLink("Rejected", "Index", new { status = 3 })</li>
+                }
+                else
+                {
+                    <li> @Html.ActionLink("Rejected", "Index", new { status = 3, @class = "btn btn btn-primary" })</li>
+                }*@
+
+                                                      </ul>
+
+
+                                                      <div id="Data">
+                                                          @Html.Partial("pv_ApproveSchools", Model)
+                                                      </div>
+
+
+                                                      <input type="button" id="Approve" value="Approve" class="btn btn-primary" />
+                                                      <input type="button" id="Reject" value="Reject" class="btn btn-primary" />
+
+
+                                                  </div>
+                                              </div>
+                                    </div>
+                                </div>
+                                <!-- /.card-body -->
+                            </div>
+                            <!-- /.card -->
+
+                        </div>
+                        <!-- /.col -->
+                    </div>
+                    <!-- /.row -->
+                </div>
+                <!-- /.container-fluid -->
+            </div>
+        </section>
+        <!-- /.content -->
+    </section>
+</div>
+
+
+@*<script src="~/V3/docs/assets/plugins/jquery/jquery.min.js"></script>*@
+@section scripts{
+    <script>
+    $().ready(function () {
+        var checkIds;
+
+        //$(document).ajaxStart(function () {
+        //    $("#loading").show();
+        //});
+
+        //$(document).ajaxStop(function () {
+        //    $("#loading").hide();
+        //});
+
+        BindSelectAll();
+
+        $("#Approve").click(function (event) {
+           checkIds = $(".chk").filter(":checked").map(function () { return this.id });
+            $.ajax({
+                type: "POST",
+                url:"@Url.Action( "ApproveOrRejectAll", "ApproveSchools")",
+                //traditional: true,
+                data:{Ids:checkIds.toArray(), Status:2, CurrentStatus:"@ViewBag.Status"},
+                success:function(data){
+                    $("#Data").html(data);
+                    BindSelectAll();
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    alert('Error occured: ' + xhr.status + thrownError);
+                }
+            });
+        });
+
+        $("#Reject").click(function (event) {
+
+            checkIds = $(".chk").filter(":checked").map(function () { return this.id });
+            var st = @ViewBag.Status;
+            $.ajax({
+
+                type: "POST",
+                url:"@Url.Action( "ApproveOrRejectAll", "ApproveSchools")",
+                //traditional: true,
+                data: { Ids: checkIds.toArray(), Status: "3",CurrentStatus:st},
+                success: function (data) {
+                    debugger;
+                    //location.reload();
+                    //alert(data);
+                    $("#Data").html(data);
+                    BindSelectAll();
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    alert('Error occured: ' + xhr.status + thrownError);                }
+            });
+
+        });
+    });
+
+    function BindSelectAll() {
+        debugger
+        $("#SelectAll").click(function (event) {
+            if (this.checked) {
+                $(".chk").each(function () {
+                    this.checked = true;
+                });
+            }
+            else {
+                $(".chk").each(function () {
+                    this.checked = false;
+                });
+            }
+        });
+    }
+
+    function ConfirmApprove() {
+        return confirm("Are you sure you want to Approve?");
+    }
+
+    function ConfirmReject() {
+        return confirm("Are you sure you want to Reject?");
+    }
+
+    </script>
+
+
+}

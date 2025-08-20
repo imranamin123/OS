@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html lang="en" style="height: auto;">
+<head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Online School World </title>
+    <link rel="icon" type="image/x-icon" href="~/Images/Common/logo.jpg">
+    <!-- Google Font: Source Sans Pro -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="~/V3/plugins/fontawesome-free/css/all.min.css">
+    <!-- Theme style -->
+    <link rel="stylesheet" href="~/V3/dist/css/adminlte.min.css">
+
+    <link rel="stylesheet" href="~/V3/plugins/fontawesome-free/css/all.min.css">
+    <!-- DataTables -->
+    @*<link rel="stylesheet" href="~/V3/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
+        <link rel="stylesheet" href="~/V3/plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
+        <link rel="stylesheet" href="~/V3/plugins/datatables-buttons/css/buttons.bootstrap4.min.css">*@
+    <!-- Theme style -->
+    <link rel="stylesheet" href="~/V3/dist/css/adminlte.min.css">
+
+    <link href="~/css/style.css" rel="stylesheet" />
+    <!-- DataTables CSS -->
+    <link href="~/css/jquery.dataTables.min.css" rel="stylesheet" />
+
+    @*<meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>@ViewBag.Title - Online Schools</title>
+        <link href="~/Content/Site.css" rel="stylesheet" type="text/css" />
+        <link href="~/Content/bootstrap.min.css" rel="stylesheet" type="text/css" />
+        <script src="~/Scripts/modernizr-2.6.2.js"></script>*@
+</head>
+<body class="sidebar-mini" style="height: auto;">
+
+    @*<div class="navbar navbar-inverse navbar-fixed-top">
+            <div class="container">
+                <div class="navbar-header">
+                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+
+                </div>
+                <div class="navbar-collapse collapse">
+                    <ul class="nav navbar-nav">
+                        <li>@Html.ActionLink("Home","Index",new { controller="AdminHome",area="Admin"})</li>
+                        <li>@Html.ActionLink("Country", "Index", new { controller = "Country", area = "Admin" })</li>
+                        <li>@Html.ActionLink("City","Index", new { controller="City", area="Admin"})</li>
+                        <li>@Html.ActionLink("Area", "Index", new { controller = "Area", area = "Admin" })</li>
+                        <li>@Html.ActionLink("Location", "Index", new { controller = "Location", area = "Admin" })</li>
+                        <li>@Html.ActionLink("Schools","Index", new { controller="ApproveSchools",area="Admin"})</li>
+                        <li>@Html.ActionLink("Jobs","Index",new { controller ="ApproveJobs", area="Admin"})</li>
+                        <li>@Html.ActionLink("SignOut", "SignOut", new { controller="LogIn",area="Security"})</li>
+                    </ul>
+                </div>
+            </div>
+        </div>*@
+
+    <div>
+        @Html.Partial("~/Areas/Admin/Views/Shared/_TopNavebar.cshtml")
+        @Html.Partial("~/Areas/Admin/Views/Shared/_Sidebar.cshtml")
+
+        <div id="main" class="content-wrapper" style="min-height: 1604.44px; ">
+
+            @RenderBody()
+            <hr />
+
+        </div>
+        @Html.Partial("~/Areas/Admin/Views/Shared/_Footer.cshtml")
+    </div>
+
+    <!-- AdminLTE App -->
+    <script src="~/V3/dist/js/adminlte.min.js"></script>
+    <!-- AdminLTE for demo purposes -->
+    @*<script src="~/V3/dist/js/demo.js"></script>*@
+
+    <!-- jQuery -->
+    <script src="~/V3/plugins/jquery/jquery.min.js"></script>
+    <!-- Bootstrap 4 -->
+    <script src="~/V3/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    @*<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js" integrity="sha512-7Pi/otdlbbCR+LnW+F7PwFcSDJOuUJB3OxtEHbg4vSMvzvJjde4Po1v4BR9Gdc9aXNUNFVUY+SK51wWT8WF0Gg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>*@
+    <!-- DataTables  & Plugins -->
+    @*<script src="~/V3/plugins/datatables/jquery.dataTables.min.js"></script>
+        <script src="~/V3/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"></script>
+        <script src="~/V3/plugins/datatables-responsive/js/dataTables.responsive.min.js"></script>
+        <script src="~/V3/plugins/datatables-responsive/js/responsive.bootstrap4.min.js"></script>
+        <script src="~/V3/plugins/datatables-buttons/js/dataTables.buttons.min.js"></script>
+        <script src="~/V3/plugins/datatables-buttons/js/buttons.bootstrap4.min.js"></script>
+        <script src="~/V3/plugins/jszip/jszip.min.js"></script>
+        <script src="~/V3/plugins/pdfmake/pdfmake.min.js"></script>
+        <script src="~/V3/plugins/pdfmake/vfs_fonts.js"></script>
+        <script src="~/V3/plugins/datatables-buttons/js/buttons.html5.min.js"></script>
+        <script src="~/V3/plugins/datatables-buttons/js/buttons.print.min.js"></script>
+        <script src="~/V3/plugins/datatables-buttons/js/buttons.colVis.min.js"></script>*@
+    <!-- AdminLTE App -->
+    <script src="~/V3/dist/js/adminlte.min.js"></script>
+    <!-- AdminLTE for demo purposes -->
+    @*<script src="~/V3/dist/js/demo.js"></script>*@
+
+    @*<script src="~/Scripts/jquery.validate.js"></script>
+        <script src="~/Scripts/jquery.validate.unobtrusive.js"></script>*@
+    <script src="~/js/jquery.validate.min.js"></script>
+    <script src="~/js/jquery-validation-unobtrusive.js"></script>
+
+
+
+    @RenderSection("scripts", required: false)
+
+
+    <!-- DataTables JS -->
+    <script src="~/js/jquery.dataTables.min.js"></script>
+
+</body>
+</html>

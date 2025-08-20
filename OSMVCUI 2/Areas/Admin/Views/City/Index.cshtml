@@ -1,0 +1,55 @@
+﻿@model IEnumerable<DTO.City>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+<h2>City List</h2>
+
+@if (TempData["Msg"] != null)
+{
+    <div class="alert alert-dismissible alert-info">
+        <button type="button" class="close" data-dismiss="alert">&times;</button>
+        <h4>@TempData["Msg"].ToString()</h4>
+    </div>
+}
+
+@Html.Label("Country")
+@Html.DropDownList("CountryId", null, htmlAttributes: new { @class = "form-control" })
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+
+
+<script id="myscript">
+    $().ready(function () {
+        fillCities();
+        $("#CountryId").change(function (event) {
+            fillCities();
+        });
+    });
+
+    function fillCities()
+    {
+        debugger;
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("GetCityList", "City")",
+                traditional: true,
+                data: { id: $("#CountryId").val() },
+                success: function (data) {
+                    $("#data").html(data);
+                },
+
+                error: function () {
+                    alert("Error");
+                }
+            });
+    }
+</script>
+
+<div id="data">
+  
+</div>

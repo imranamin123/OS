@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="f9bc4e65eb4b4425882b2cfb78eb70b4" Name="Diagram1">
+        <EntityTypeShape EntityType="OSModel.Area" Width="1.5" PointX="5.25" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="OSModel.City" Width="1.5" PointX="3" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="OSModel.Country" Width="1.5" PointX="0.75" PointY="6.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="OSModel.CurriculaType" Width="1.5" PointX="12.75" PointY="11.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="OSModel.EducationType" Width="1.5" PointX="9.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="OSModel.Gender" Width="1.5" PointX="9.75" PointY="12.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="OSModel.GenderType" Width="1.5" PointX="7.5" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="OSModel.JobCareerLevelType" Width="1.5" PointX="9.75" PointY="14.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="OSModel.JobCategoryType" Width="1.5" PointX="9.75" PointY="17.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="OSModel.JobShiftType" Width="1.5" PointX="9.75" PointY="20.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="OSModel.JobType" Width="1.5" PointX="9.75" PointY="22.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="OSModel.Location" Width="1.5" PointX="7.5" PointY="6.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="OSModel.School_CurriculaType" Width="1.5" PointX="15" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="OSModel.School_SchoolType" Width="1.5" PointX="15" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="OSModel.SchoolType" Width="1.5" PointX="12.75" PointY="1.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="OSModel.StatusType" Width="1.5" PointX="7.5" PointY="10" IsExpanded="true" />
+        <EntityTypeShape EntityType="OSModel.UserGroupType" Width="1.5" PointX="5.25" PointY="13" IsExpanded="true" />
+        <EntityTypeShape EntityType="OSModel.User" Width="1.5" PointX="7.5" PointY="12.5" IsExpanded="true" />
+        <AssociationConnector Association="OSModel.FK_Area_City" ManuallyRouted="false" />
+        <AssociationConnector Association="OSModel.FK_Location_Area" ManuallyRouted="false" />
+        <AssociationConnector Association="OSModel.FK_City_Country" ManuallyRouted="false" />
+        <AssociationConnector Association="OSModel.FK_School_CurriculaType_CurriculaType" ManuallyRouted="false" />
+        <AssociationConnector Association="OSModel.FK_School_SchoolType_SchoolType" ManuallyRouted="false" />
+        <AssociationConnector Association="OSModel.FK_Users_UserGroup" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="OSModel.Job" Width="1.5" PointX="15" PointY="10.125" />
+        <AssociationConnector Association="OSModel.FK_Job_EducationType" />
+        <AssociationConnector Association="OSModel.FK_Job_Gender" />
+        <AssociationConnector Association="OSModel.FK_Job_JobCareerLevelType" />
+        <AssociationConnector Association="OSModel.FK_Job_JobCategoryType" />
+        <AssociationConnector Association="OSModel.FK_Job_JobShiftType" />
+        <AssociationConnector Association="OSModel.FK_Job_JobType" />
+        <AssociationConnector Association="OSModel.FK_Job_StatusType" />
+        <EntityTypeShape EntityType="OSModel.School" Width="1.5" PointX="18" PointY="5.125" />
+        <AssociationConnector Association="OSModel.FK_School_Area" />
+        <AssociationConnector Association="OSModel.FK_School_City" />
+        <AssociationConnector Association="OSModel.FK_School_Country" />
+        <AssociationConnector Association="OSModel.FK_School_GenderType" />
+        <AssociationConnector Association="OSModel.FK_Job_School" />
+        <AssociationConnector Association="OSModel.FK_School_Location" />
+        <AssociationConnector Association="OSModel.FK_School_CurriculaType_School" />
+        <AssociationConnector Association="OSModel.FK_School_SchoolType" />
+        <AssociationConnector Association="OSModel.FK_School_SchoolType_School1" />
+        <AssociationConnector Association="OSModel.FK_School_Status" />
+        <AssociationConnector Association="OSModel.FK_School_Users" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

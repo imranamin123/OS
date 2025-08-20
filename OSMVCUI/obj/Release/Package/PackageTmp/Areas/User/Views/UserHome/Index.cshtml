@@ -1,0 +1,221 @@
+﻿@model DTO.School
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/User/Views/Shared/_Layout.cshtml";
+}
+
+
+
+
+<div>
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>School Home Page</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item active">Blank Page</li>
+                    </ol>
+                </div>
+            </div>
+        </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+
+        <!-- Default box -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Title</h3>
+
+                <div class="card-tools">
+                    <button type="button" class="btn btn-tool" data-card-widget="collapse" title="Collapse">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <button type="button" class="btn btn-tool" data-card-widget="remove" title="Remove">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+
+                @if (TempData["Msg"] != null)
+                {
+                    <div class="alert alert-dismissible alert-info">
+                        <button type="button" class="close" data-dismiss="alert">&times;</button>
+                        <h4>@TempData["Msg"].ToString()</h4>
+                    </div>
+                }
+
+                <div>
+                    
+                    @if (Model.Id == 0)
+                    {
+                        Layout = "~/Areas/User/Views/Shared/_LayoutEdit.cshtml"; ;
+
+                        @Html.ActionLink("Create New School", "UserHomeEdit");
+
+                    }
+                    else
+                    {
+
+
+                        <dl class="dl-horizontal">
+                            <dt>
+                                @Html.DisplayNameFor(model => model.SchoolName)
+                            </dt>
+
+                            <dd>
+                                @Html.DisplayFor(model => model.SchoolName)
+                            </dd>
+
+                            <dt>
+                                @Html.DisplayNameFor(model => model.PhoneNo)
+                            </dt>
+
+                            <dd>
+                                @Html.DisplayFor(model => model.PhoneNo)
+                            </dd>
+
+                            <dt>
+                                @Html.DisplayNameFor(model => model.Email)
+                            </dt>
+
+                            <dd>
+                                @Html.DisplayFor(model => model.Email)
+                            </dd>
+
+                            <dt>
+                                @Html.DisplayNameFor(model => model.Website)
+                            </dt>
+
+                            <dd>
+                                @Html.DisplayFor(model => model.Website)
+                            </dd>
+
+                            <dt>
+                                @Html.DisplayNameFor(model => model.Address)
+                            </dt>
+
+                            <dd>
+                                @Html.DisplayFor(model => model.Address)
+                            </dd>
+
+                            @*<dt>
+                                    @Html.DisplayNameFor(model => model.HeadBranch_Id)
+                                </dt>
+
+                                <dd>
+                                    @Html.DisplayFor(model => model.HeadBranch_Id)
+                                </dd>*@
+
+                            <dt>
+                                @Html.DisplayNameFor(model => model.Comments)
+                            </dt>
+
+                            <dd>
+                                @Html.DisplayFor(model => model.Comments)
+                            </dd>
+
+                            <dt>
+                                @Html.DisplayNameFor(model => model.RegistrationDate)
+                            </dt>
+
+                            <dd>
+                                @Html.DisplayFor(model => model.RegistrationDate)
+                            </dd>
+
+
+                            <dt>
+                                @*@Html.DisplayNameFor(model => model.Country.Title)*@
+                                @Html.Label("Country")
+                            </dt>
+
+                            <dd>
+                                @Html.DisplayFor(model => model.Country.Title)
+                            </dd>
+
+                            <dt>
+                                @*@Html.DisplayNameFor(model => model.City.Title)*@
+                                @Html.Label("City")
+                            </dt>
+
+                            <dd>
+                                @Html.DisplayFor(model => model.City.Title)
+                            </dd>
+
+                            <dt>
+                                @*@Html.DisplayNameFor(model => model.Area.Title)*@
+                                @Html.Label("Area")
+                            </dt>
+
+                            <dd>
+                                @Html.DisplayFor(model => model.Area.Title)
+                            </dd>
+
+                            <dt>
+                                @*@Html.DisplayNameFor(model => model.Location.Title)*@
+                                @Html.Label("Location")
+                            </dt>
+
+                            <dd>
+                                @Html.DisplayFor(model => model.Location.Title)
+                            </dd>
+
+
+                            <dt>
+                                @*@Html.DisplayNameFor(model => model.GenderType.Title)*@
+                                @Html.Label("Gender")
+                            </dt>
+
+                            <dd>
+                                @Html.DisplayFor(model => model.GenderType.Title)
+                            </dd>
+
+
+                            <dt>
+                                @*@Html.DisplayNameFor(model => model.StatusType.Title)*@
+                                @Html.Label("Status")
+                            </dt>
+
+                            <dd>
+                                @Html.DisplayFor(model => model.StatusType.Title)
+                            </dd>
+
+                            @*<dt>
+                                    @Html.DisplayNameFor(model => model.User.username)
+                                </dt>
+
+                                <dd>
+                                    @Html.DisplayFor(model => model.User.username)
+                                </dd>*@
+
+                        </dl>
+
+                        <h4>@Html.ActionLink("Edit", "UserHomeEdit", "UserHome")</h4>
+
+                    }
+                </div>
+
+            </div>
+        </div>
+        <!-- /.card -->
+
+    </section>
+    <!-- /.content -->
+</div>
+
+
+
+
+
+@*<p>
+        @Html.ActionLink("Edit", "Edit", new { id = Model.Id }) |
+        @Html.ActionLink("Back to List", "Index")
+    </p>*@

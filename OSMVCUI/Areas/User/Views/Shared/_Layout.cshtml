@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html lang="en" style="height: auto;">
+<head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Online School World </title>
+    <link rel="icon" type="image/x-icon" href="~/Images/Common/logo.jpg">
+
+    <!-- Google Font: Source Sans Pro -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="~/V3/plugins/fontawesome-free/css/all.min.css">
+    <!-- daterange picker -->
+    <link rel="stylesheet" href="~/V3/plugins/daterangepicker/daterangepicker.css">
+
+    <!-- Theme style -->
+    <link rel="stylesheet" href="~/V3/dist/css/adminlte.min.css">
+
+    <link rel="stylesheet" href="~/V3/plugins/fontawesome-free/css/all.min.css">
+
+    <!-- Theme style -->
+    <link rel="stylesheet" href="~/V3/dist/css/adminlte.min.css">
+
+    <link rel="stylesheet" href="~/css/datepicker.min.css" />
+
+</head>
+<body class="sidebar-mini" style="height: auto;">
+
+    <div>
+        @Html.Partial("~/Areas/User/Views/Shared/_TopNavebar.cshtml")
+        @Html.Partial("~/Areas/User/Views/Shared/_Sidebar.cshtml")
+
+        <div id="main" class="content-wrapper" style="min-height: 1604.44px; ">
+
+            @RenderBody()
+            <hr />
+
+        </div>
+        @Html.Partial("~/Areas/User/Views/Shared/_Footer.cshtml")
+    </div>
+
+    <!-- AdminLTE App -->
+    <script src="~/V3/dist/js/adminlte.min.js"></script>
+    <!-- AdminLTE for demo purposes -->
+    @*<script src="~/V3/dist/js/demo.js"></script>*@
+
+    <!-- jQuery -->
+    <script src="~/V3/plugins/jquery/jquery.min.js"></script>
+    <!-- Bootstrap 4 -->
+    <script src="~/V3/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    @*<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js" integrity="sha512-7Pi/otdlbbCR+LnW+F7PwFcSDJOuUJB3OxtEHbg4vSMvzvJjde4Po1v4BR9Gdc9aXNUNFVUY+SK51wWT8WF0Gg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>*@
+    <!-- DataTables  & Plugins -->
+    <!-- AdminLTE App -->
+    @*<script src="~/V3/dist/js/adminlte.min.js"></script>*@
+    <!-- AdminLTE for demo purposes -->
+    @*<script src="~/V3/dist/js/demo.js"></script>*@
+
+    @*<script src="~/Scripts/jquery.validate.js"></script>
+        <script src="~/Scripts/jquery.validate.unobtrusive.js"></script>*@
+    <script src="~/js/jquery.validate.min.js"></script>
+    <script src="~/js/jquery-validation-unobtrusive.js"></script>
+
+    <script src="/js/bootstrap-datepicker.min.js"></script>
+
+    @RenderSection("scripts", required: false)
+
+
+
+</body>
+</html>
+
+
+
+<script id="LayoutScript">
+
+    $().ready(function () {
+        //$("#spinner").fadeOut(1000);
+        $("input").attr("title", $(this).val());
+        $('.date').datepicker({
+            autoclose: true,
+            format: 'dd-M-yyyy'
+        });
+    });
+
+    $(document).on('click', function (event) {
+        //Do stuff
+        $('#Area_Id').removeAttr('data-val data-val-required');
+        $('#Location_Id').removeAttr('data-val data-val-required');
+
+        $('#Country_Id').removeAttr('data-val-number');
+        $('#City_Id').removeAttr('data-val-number');
+        $('#Area_Id').removeAttr('data-val-number');
+        $('#Location_Id').removeAttr('data-val-number');
+
+
+        $(".decimal").on("keypress keyup blur", function (event) {
+            $(this).val($(this).val().replace(/[^0-9\.]/g, ''));
+            if ((event.which != 46 || $(this).val().indexOf('.') != -1) && (event.which < 48 || event.which > 57)) {
+                event.preventDefault();
+            }
+        });
+
+        //$('#navbutton').click(function (e) {
+        ////$(document).on('click', '#navbutton', function (e) {
+        ////    e.preventDefault();
+        ////    $('#sidebar').toggle();
+        ////});
+
+        $(".integer").on("keypress keyup blur", function (event) {
+            $(this).val($(this).val().replace(/[^\d].+/, ""));
+            if ((event.which < 48 || event.which > 57)) {
+                event.preventDefault();
+            }
+        });
+
+
+    });
+</script>
+
+@*@RenderSection("scripts", required: false)*@

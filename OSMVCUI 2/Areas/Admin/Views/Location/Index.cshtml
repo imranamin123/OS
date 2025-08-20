@@ -1,0 +1,142 @@
+﻿@model IEnumerable<DTO.Location>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+
+<h2>Locations</h2>
+
+@if (TempData["Msg"] != null)
+{
+
+    <div class="alert alert-dismissible alert-info">
+        <button type="button" class="close" data-dismiss="alert">&times;</button>
+        <h4>@TempData["Msg"].ToString()</h4>
+    </div>
+}
+
+@Html.Label("Country")
+<select id="CountryId" class="form-control"></select>
+@*@Html.DropDownList("CountryId", null, htmlAttributes: new { @class = "form-control" })*@
+
+@Html.Label("City")
+<select id="CityId" class="form-control"></select>
+
+@Html.Label("Area")
+<select id="AreaId" class="form-control"></select>
+
+<p>
+    <a href= "/Admin/Location/Create/$('#CityId').val()"id="lnkCreate">Create</a>
+</p>
+
+
+<script id="myscript">
+    $().ready(function () {
+        
+
+        fillCountries();
+
+        $("#CountryId").change(function (event) {
+            
+            fillCities();
+        });
+
+        $("#CityId").change(function (event) {
+            $("#lnkCreate").attr("href", "/Admin/Location/Create/" + $('#CityId').val());//  $('#CountryId').val();
+            debugger;
+            fillAreas();
+            
+        });
+
+        $("#AreaId").change(function (event) {
+            fillLocations();
+        });
+
+        debugger;
+
+        
+    });
+
+    
+
+    function fillCountries()
+    {
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("GetCountrySelectList", "Country")",
+            traditional: true,
+            data: { },
+            success: function (data) {
+                $("#CountryId").html(data);
+                //fillCities();
+            },
+
+        error: function () {
+            alert("Error");
+        }
+    });
+    }
+
+    function fillCities()
+    {
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("GetCitySelectList", "City")",
+            traditional: true,
+            data: { id: $("#CountryId").val() },
+            success: function (data) {
+                $("#CityId").html(data);
+                //fillAreas();
+            },
+
+            error: function () {
+                alert("Error");
+            }
+        });
+    }
+
+    function fillAreas()
+    {
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("GetAreaSelectList", "Area")",
+            traditional: true,
+            data: { id: $("#CityId").val() },
+            success: function (data) {
+                $("#AreaId").html(data);
+                //$("#lnkCreate").attr("href", "/Admin/Location/Create/" + $('#AreaId').val());
+                //fillLocations();
+            },
+
+            error: function () {
+                alert("Error");
+
+            }});
+    }
+
+    function fillLocations()
+    {
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("GetLocationList", "Location")",
+            traditional: true,
+            data: { id: $("#AreaId").val() },
+            success: function (data) {
+                debugger;
+                $("#data").html(data);
+        },
+
+        error: function () {
+            alert("Error");
+
+        }});
+    }
+
+</script>
+
+<div id="data">
+
+</div>

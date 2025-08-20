@@ -1,0 +1,397 @@
+﻿@model DTO.School
+
+@{
+    ViewBag.Title = "BranchEdit";
+    Layout = "~/Areas/User/Views/Shared/_Layout.cshtml";
+}
+
+<!-- summernote -->
+<link href="~/V3/plugins/summernote/summernote-bs4.min.css" rel="stylesheet" />
+
+@if (TempData["Msg"] != null)
+{
+
+    <div class="alert alert-dismissible alert-info">
+        <button type="button" class="close" data-dismiss="alert">&times;</button>
+        <h4>@TempData["Msg"].ToString()</h4>
+    </div>
+}
+
+
+<div id="content">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>School Branch</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item active">General Form</li>
+                    </ol>
+                </div>
+            </div>
+        </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <!-- left column -->
+                <div class="col-md-12">
+
+
+                    <!-- Horizontal Form -->
+                    <div class="card card-primary">
+                        <div class="card-header">
+                            <h3 class="card-title">School Branch</h3>
+                        </div>
+                        <!-- /.card-header -->
+                        <!-- form start -->
+                        <form method="Post" id="frm" action="/User/Branches/BranchEdit" class="form-horizontal">
+                            @*@using (Html.BeginForm("UserHomeEdit", "UserHome", FormMethod.Post))
+                                {*@
+
+                            @Html.HiddenFor(model => model.Id)
+                            @Html.HiddenFor(model => model.user_Id)
+                            @Html.HiddenFor(model => model.StatusType_Id)
+                            @Html.HiddenFor(model => model.HeadBranch_Id)
+
+                            <div class="card-body">
+
+                                <div class="form-group row">
+                                    <label for="inputEmail3" class="col-sm-2 col-form-label">ID</label>
+                                    <div class="col-sm-2">
+                                        @Html.EditorFor(model => model.Id, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                                        @Html.ValidationMessageFor(model => model.Id, "", new { @class = "text-danger" })
+
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label for="inputPassword3" class="col-sm-2 col-form-label">School</label>
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.SchoolName, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.SchoolName, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="inputPassword3" class="col-sm-2 col-form-label">Phone</label>
+                                    <div class="col-md-4">
+                                        @Html.EditorFor(model => model.PhoneNo, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.PhoneNo, "", new { @class = "text-danger" })
+                                    </div>
+
+                                    <label for="inputPassword3" class="col-sm-2 col-form-label">Email</label>
+                                    <div class="col-md-4">
+                                        @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label for="inputPassword3" class="col-sm-2 col-form-label">Website</label>
+                                    <div class="col-md-4">
+                                        @Html.EditorFor(model => model.Website, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.Website, "", new { @class = "text-danger" })
+                                    </div>
+                                    <label for="inputPassword3" class="col-sm-2 col-form-label">Gender</label>
+                                    <div class="col-md-4">
+                                        @Html.DropDownListFor(model => model.GenderType_Id, new SelectList(Model.GenderTypeList, "Id", "Title"), htmlAttributes: new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.GenderType_Id, "", new { @class = "text-danger" })
+                                    </div>
+
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="inputPassword3" class="col-sm-2 col-form-label">Institute Type</label>
+                                    <div class="col-md-4">
+                                        @Html.DropDownListFor(model => model.SchoolType_Id, new SelectList(Model.SchoolTypeList, "Id", "Title"), htmlAttributes: new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.SchoolType_Id, "", new { @class = "text-danger" })
+                                    </div>
+
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="inputPassword3" class="col-sm-2 col-form-label">Address</label>
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Address, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.Address, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <!--<div class="form-group row">
+                                    <label for="inputPassword3" class="col-sm-2 col-form-label">Comments</label>
+                                    <div class="col-md-10">
+                                        <textarea class="form-control text-box multi-line" id="Comments" rows="5" name="Comments" type="text" value="" title="">@Model.Comments</textarea>-->
+                                @*@Html.EditorFor(model => model.Comments, new { htmlAttributes = new { @class = "form-control" } })*@
+                                <!--@Html.ValidationMessageFor(model => model.Comments, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>-->
+
+                                <div class="form-group row">
+                                    @Html.Label("Country", htmlAttributes: new { @class = "control-label col-md-2" })
+                                    <div class="col-md-4">
+                                        @Html.DropDownListFor(model => model.Country_Id, new SelectList(Model.CountryList, "Id", "Title"), "-- Select --", htmlAttributes: new { @class = "form-control" })
+                                        <div>
+                                            @Html.ValidationMessageFor(model => model.Country_Id, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+
+                                    @Html.Label("City", htmlAttributes: new { @class = "control-label col-md-2" })
+                                    <div class="col-md-4">
+                                        @Html.DropDownListFor(model => model.City_Id, new SelectList(Model.CityList, "Id", "Title"), "-- Select --", htmlAttributes: new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.City_Id, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    @Html.Label("Area", htmlAttributes: new { @class = "control-label col-md-2" })
+                                    <div class="col-md-4">
+                                        @Html.DropDownListFor(model => model.Area_Id, new SelectList(Model.AreaList, "Id", "Title"), "-- Select --", htmlAttributes: new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.Area_Id, "", new { @class = "text-danger" })
+                                    </div>
+
+                                    @Html.Label("Location", htmlAttributes: new { @class = "control-label col-md-2" })
+                                    <div class="col-md-4">
+                                        @Html.DropDownListFor(model => model.Location_Id, new SelectList(Model.LocationList, "Id", "Title"), "-- Select --", htmlAttributes: new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.Location_Id, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="inputPassword3" class="col-sm-2 col-form-label">Comments</label>
+                                    <div class="col-md-10">
+                                        <textarea id="Comments" name="Comments" style="height:500px;">@Model.Comments</textarea>
+                                        @Html.ValidationMessageFor(model => model.Comments, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                            </div>
+                            <!-- /.card-body -->
+                            <div class="card-footer">
+                                <div class="form-group col-sm-12 marginTop-10">
+                                    <div class="col-sm-6">
+
+                                        <a href="/User/Branches/Index" class="btn btn-info ">Back to List</a>
+                                        <a href="#" class="btn btn-danger " onclick="location.reload();">Cancel</a>
+                                        <input type="submit" value="Save" id="btnSave" class="btn btn-primary" />
+                                    </div>
+
+                                </div>
+
+                            </div>
+                            <!-- /.card-footer -->
+                            @*}*@
+                        </form>
+                    </div>
+                    <!-- Horizontal Form -->
+                </div>
+                <!--/.col (left) -->
+            </div>
+            <!-- /.row -->
+        </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- /.content -->
+</div>
+
+<script src="~/js/dropdowns.js"></script>
+
+
+@section Scripts {
+    <script src="~/V3/plugins/summernote/summernote-bs4.min.js"></script>
+
+}
+<script>
+    $(function () {
+
+        $('#Country_Id').removeAttr('data-val data-val-required');
+        $('#City_Id').removeAttr('data-val data-val-required');
+        $('#Area_Id').removeAttr('data-val data-val-required');
+        $('#Location_Id').removeAttr('data-val data-val-required');
+
+        $('#Country_Id').removeAttr('data-val-number');        
+        $('#City_Id').removeAttr('data-val-number');                        
+        $('#Area_Id').removeAttr('data-val-number');                
+        $('#Location_Id').removeAttr('data-val-number');
+
+        $('#frm').submit(function (e) {
+            $('#btnSave').attr('disabled', true);
+        });
+
+        // Summernote
+        $('#Comments').summernote({
+            height: 200,
+            callbacks: {
+                onKeydown: function (e) {
+                    if (e.keyCode === 13) { // Enter key
+                        e.preventDefault();
+                        document.execCommand('insertLineBreak'); // or insert <br>
+                    }
+                }
+            }
+        });
+
+    })
+</script>
+
+
+<script id="myscript">
+    @*$().ready(function () {
+        debugger;
+
+        $("#Country_Id").change(function (event) {
+            //if ($("#Country_Id").val() > 0) {
+                clearDropdowns("Country_Id");
+                fillCities();
+            //}
+        });
+
+        $("#City_Id").change(function (event) {
+            //if ($("#City_Id").val() > 0) {
+                clearDropdowns("City_Id");
+                fillAreas();
+
+            //}
+        });
+
+        $("#Area_Id").change(function (event) {
+            //if ($("#Area_Id").val() > 0) {
+                clearDropdowns("Area_Id");
+                fillLocations();
+           // }
+        });
+
+        $("#Location_Id").change(function (event) {
+           // if ($("#Location_Id").val() > 0) {
+                clearDropdowns("Location_Id");
+                fillSchoolList();
+           // }
+        });
+
+    });
+
+    function validateForm() {
+        if ($("#Country_Id").val() == "") {
+            alert("Please Select Country");
+            return false;
+        }
+        else {
+            return true;
+        }
+    }
+
+    function resetSearch()
+    {
+        fillCountries();
+        $("#City_Id").html("");
+        $("#Area_Id").html("");
+        $("#Location_Id").html("");
+    }
+
+    function clearDropdowns(dropdown)
+    {
+        switch(dropdown)
+        {
+            case "Country_Id":
+                $("#City_Id").html("");
+                $("#Area_Id").html("");
+                $("#Location_Id").html("");
+                break;
+            case "City_Id":
+                $("#Area_Id").html("");
+                $("#Location_Id").html("");
+                break;
+            case "Area_Id":
+                $("#Location_Id").html("");
+                break;
+        }
+    }
+
+    function fillCountries() {
+        debugger
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("GetCountrySelectList", new { controller ="Country", area="Admin"})",
+            traditional: true,
+            data: {  },
+            success: function (data) {
+                debugger;
+                $("#Country_Id").html(data);
+                fillCities();
+            },
+            error: function () {
+                alert("Error");
+            }
+        });
+    }
+
+    function fillCities() {
+        debugger
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("GetCitySelectList", new { controller ="City", area="Admin"})",
+            traditional: true,
+            data: { id: $("#Country_Id").val() },
+            success: function (data) {
+                debugger;
+                $("#City_Id").html(data);
+                //fillAreas();
+                //fillSchoolList();
+            },
+
+            error: function () {
+                alert("Error");
+            }
+        });
+    }
+
+    function fillAreas() {
+        debugger;
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("GetAreaSelectList", new {controller="Area", area = "Admin"})",
+            traditional: true,
+            data: { id: $("#City_Id").val() },
+            success: function (data) {
+                debugger;
+                $("#Area_Id").html(data);
+                //$("#lnkCreate").attr("href", "/Admin/Location/Create/" + $('#Area_Id').val());
+               // fillLocations();
+                //fillSchoolList();
+            },
+
+            error: function () {
+                alert("Error");
+
+            }
+        });
+    }
+
+    function fillLocations() {
+        debugger;
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("GetLocationSelectList", new { controller = "Location", area = "Admin" })",
+            traditional: true,
+            data: { id: $("#Area_Id").val() },
+            success: function (data) {
+                $("#Location_Id").html(data);
+                //fillSchoolList();
+
+                //$("#data").html(data);
+            },
+
+            error: function () {
+                alert("Error");
+
+            }
+        });
+    }*@
+
+
+</script>
+

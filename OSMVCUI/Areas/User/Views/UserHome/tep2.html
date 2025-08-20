@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>My Website</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="icon" href="./favicon.ico" type="image/x-icon">
+
+  <!-- Google Font: Source Sans Pro -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <!-- Font Awesome -->
+
+
+
+  <link rel="stylesheet" href="../../../../V3/plugins/fontawesome-free/css/all.min.css">
+  <!-- Theme style -->
+  <link rel="stylesheet" href="../../../../V3/dist/css/adminlte.min.css">
+  <!-- summernote -->
+  <link rel="stylesheet" href="../../../../V3/plugins/summernote/summernote-bs4.min.css">
+  
+
+  </head>
+  <body>
+      <main>
+          <h1>Welcome to My Website</h1>
+      </main>
+
+
+      
+      <textarea class="summernote">
+        Place <em>some</em> <u>text</u> <strong>here</strong>
+      </textarea>
+
+
+
+      <script src="index.js"></script>
+
+      <!-- jQuery -->
+      <script src="../../../../V3/docs/assets/plugins/jquery/jquery.min.js"></script>
+      <script src="~/V3/plugins/jquery/jquery.min.js"></script>
+      <!-- Bootstrap 4 -->
+      <script src="../../../../V3/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+      <!-- AdminLTE App -->
+      <script src="../../../../V3/dist/js/adminlte.min.js"></script>
+      <!-- Summernote -->
+      <script src="../../../../V3/plugins/summernote/summernote-bs4.min.js"></script>
+      <script>
+          $(function () {
+              // Summernote
+              $('.summernote').summernote()
+
+              // CodeMirror
+              CodeMirror.fromTextArea(document.getElementById("codeMirrorDemo"), {
+                  mode: "htmlmixed",
+                  theme: "monokai"
+              });
+          })
+      </script>
+
+  </body>
+</html>

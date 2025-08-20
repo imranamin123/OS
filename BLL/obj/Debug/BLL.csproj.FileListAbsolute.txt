@@ -1,0 +1,117 @@
+F:\Projects\OSMVC\BLL\bin\Debug\BLL.dll
+F:\Projects\OSMVC\BLL\bin\Debug\BLL.pdb
+F:\Projects\OSMVC\BLL\bin\Debug\DAL.dll
+F:\Projects\OSMVC\BLL\bin\Debug\DTO.dll
+F:\Projects\OSMVC\BLL\bin\Debug\EntityFramework.dll
+F:\Projects\OSMVC\BLL\bin\Debug\DAL.pdb
+F:\Projects\OSMVC\BLL\bin\Debug\DTO.pdb
+F:\Projects\OSMVC\BLL\bin\Debug\EntityFramework.xml
+F:\Projects\OSMVC\BLL\obj\Debug\BLL.csprojResolveAssemblyReference.cache
+F:\Projects\OSMVC\BLL\obj\Debug\BLL.dll
+F:\Projects\OSMVC\BLL\obj\Debug\BLL.pdb
+D:\New folder\OS\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC\BLL\bin\Debug\BLL.dll
+D:\New folder\OS\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC\BLL\bin\Debug\BLL.pdb
+D:\New folder\OS\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC\BLL\bin\Debug\DAL.dll
+D:\New folder\OS\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC\BLL\bin\Debug\DTO.dll
+D:\New folder\OS\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC\BLL\bin\Debug\EntityFramework.dll
+D:\New folder\OS\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC\BLL\bin\Debug\DAL.pdb
+D:\New folder\OS\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC\BLL\bin\Debug\DTO.pdb
+D:\New folder\OS\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC\BLL\bin\Debug\DTO.dll.config
+D:\New folder\OS\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC\BLL\bin\Debug\EntityFramework.xml
+D:\New folder\OS\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC\BLL\obj\Debug\BLL.csproj.AssemblyReference.cache
+D:\New folder\OS\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC\BLL\obj\Debug\BLL.csproj.CoreCompileInputs.cache
+D:\New folder\OS\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC\BLL\obj\Debug\BLL.csproj.Up2Date
+D:\New folder\OS\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC\BLL\obj\Debug\BLL.dll
+D:\New folder\OS\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC 23-03-2017 After Jobs + DB 2\OSMVC\BLL\obj\Debug\BLL.pdb
+D:\V3\OSMVC\BLL\bin\Debug\BLL.dll
+D:\V3\OSMVC\BLL\bin\Debug\BLL.pdb
+D:\V3\OSMVC\BLL\bin\Debug\DAL.dll
+D:\V3\OSMVC\BLL\bin\Debug\DTO.dll
+D:\V3\OSMVC\BLL\bin\Debug\EntityFramework.dll
+D:\V3\OSMVC\BLL\bin\Debug\DAL.pdb
+D:\V3\OSMVC\BLL\bin\Debug\DTO.pdb
+D:\V3\OSMVC\BLL\bin\Debug\DTO.dll.config
+D:\V3\OSMVC\BLL\bin\Debug\EntityFramework.xml
+D:\V3\OSMVC\BLL\obj\Debug\BLL.csproj.AssemblyReference.cache
+D:\V3\OSMVC\BLL\obj\Debug\BLL.csproj.CoreCompileInputs.cache
+D:\V3\OSMVC\BLL\obj\Debug\BLL.csproj.Up2Date
+D:\V3\OSMVC\BLL\obj\Debug\BLL.dll
+D:\V3\OSMVC\BLL\obj\Debug\BLL.pdb
+D:\OSMVC\V3\OSMVC\BLL\bin\Debug\BLL.dll
+D:\OSMVC\V3\OSMVC\BLL\bin\Debug\BLL.pdb
+D:\OSMVC\V3\OSMVC\BLL\bin\Debug\DAL.dll
+D:\OSMVC\V3\OSMVC\BLL\bin\Debug\DTO.dll
+D:\OSMVC\V3\OSMVC\BLL\bin\Debug\EntityFramework.dll
+D:\OSMVC\V3\OSMVC\BLL\bin\Debug\DAL.pdb
+D:\OSMVC\V3\OSMVC\BLL\bin\Debug\DTO.pdb
+D:\OSMVC\V3\OSMVC\BLL\bin\Debug\DTO.dll.config
+D:\OSMVC\V3\OSMVC\BLL\bin\Debug\EntityFramework.xml
+D:\OSMVC\V3\OSMVC\BLL\obj\Debug\BLL.csproj.AssemblyReference.cache
+D:\OSMVC\V3\OSMVC\BLL\obj\Debug\BLL.csproj.CoreCompileInputs.cache
+D:\OSMVC\V3\OSMVC\BLL\obj\Debug\BLL.csproj.Up2Date
+D:\OSMVC\V3\OSMVC\BLL\obj\Debug\BLL.dll
+D:\OSMVC\V3\OSMVC\BLL\obj\Debug\BLL.pdb
+E:\Projects\OSMVC UI\BLL\bin\Debug\BLL.dll
+E:\Projects\OSMVC UI\BLL\bin\Debug\BLL.pdb
+E:\Projects\OSMVC UI\BLL\bin\Debug\DAL.dll
+E:\Projects\OSMVC UI\BLL\bin\Debug\DTO.dll
+E:\Projects\OSMVC UI\BLL\bin\Debug\EntityFramework.dll
+E:\Projects\OSMVC UI\BLL\bin\Debug\DAL.pdb
+E:\Projects\OSMVC UI\BLL\bin\Debug\DTO.pdb
+E:\Projects\OSMVC UI\BLL\bin\Debug\DTO.dll.config
+E:\Projects\OSMVC UI\BLL\bin\Debug\EntityFramework.xml
+E:\Projects\OSMVC UI\BLL\obj\Debug\BLL.csproj.AssemblyReference.cache
+E:\Projects\OSMVC UI\BLL\obj\Debug\BLL.csproj.CoreCompileInputs.cache
+E:\Projects\OSMVC UI\BLL\obj\Debug\BLL.csproj.Up2Date
+E:\Projects\OSMVC UI\BLL\obj\Debug\BLL.dll
+E:\Projects\OSMVC UI\BLL\obj\Debug\BLL.pdb
+D:\OS\BLL\bin\Debug\BLL.dll
+D:\OS\BLL\bin\Debug\BLL.pdb
+D:\OS\BLL\bin\Debug\DAL.dll
+D:\OS\BLL\bin\Debug\DTO.dll
+D:\OS\BLL\bin\Debug\EntityFramework.dll
+D:\OS\BLL\bin\Debug\DAL.pdb
+D:\OS\BLL\bin\Debug\DTO.pdb
+D:\OS\BLL\bin\Debug\DTO.dll.config
+D:\OS\BLL\bin\Debug\EntityFramework.xml
+D:\OS\BLL\obj\Debug\BLL.csproj.AssemblyReference.cache
+D:\OS\BLL\obj\Debug\BLL.csproj.CoreCompileInputs.cache
+D:\OS\BLL\obj\Debug\BLL.csproj.Up2Date
+D:\OS\BLL\obj\Debug\BLL.dll
+D:\OS\BLL\obj\Debug\BLL.pdb
+D:\OS\BLL\bin\Debug\System.Web.Mvc.dll
+D:\OS\BLL\bin\Debug\System.Web.Razor.dll
+D:\OS\BLL\bin\Debug\System.Web.WebPages.Razor.dll
+D:\OS\BLL\bin\Debug\System.Web.WebPages.dll
+D:\OS\BLL\bin\Debug\Microsoft.Web.Infrastructure.dll
+D:\OS\BLL\bin\Debug\System.Web.WebPages.Deployment.dll
+D:\OS\BLL\bin\Debug\System.Web.Mvc.xml
+D:\OS\BLL\bin\Debug\System.Web.Razor.xml
+D:\OS\BLL\bin\Debug\System.Web.WebPages.Razor.xml
+D:\OS\BLL\bin\Debug\System.Web.WebPages.xml
+D:\OS\BLL\bin\Debug\System.Web.WebPages.Deployment.xml
+D:\OSMVC\OS\BLL\obj\Debug\BLL.csproj.AssemblyReference.cache
+D:\OSMVC\OS\BLL\obj\Debug\BLL.csproj.CoreCompileInputs.cache
+D:\OSMVC\OS\BLL\bin\Debug\BLL.dll
+D:\OSMVC\OS\BLL\bin\Debug\BLL.pdb
+D:\OSMVC\OS\BLL\bin\Debug\DAL.dll
+D:\OSMVC\OS\BLL\bin\Debug\DTO.dll
+D:\OSMVC\OS\BLL\bin\Debug\EntityFramework.dll
+D:\OSMVC\OS\BLL\bin\Debug\System.Web.Mvc.dll
+D:\OSMVC\OS\BLL\bin\Debug\System.Web.Razor.dll
+D:\OSMVC\OS\BLL\bin\Debug\System.Web.WebPages.Razor.dll
+D:\OSMVC\OS\BLL\bin\Debug\System.Web.WebPages.dll
+D:\OSMVC\OS\BLL\bin\Debug\Microsoft.Web.Infrastructure.dll
+D:\OSMVC\OS\BLL\bin\Debug\System.Web.WebPages.Deployment.dll
+D:\OSMVC\OS\BLL\bin\Debug\DAL.pdb
+D:\OSMVC\OS\BLL\bin\Debug\DTO.pdb
+D:\OSMVC\OS\BLL\bin\Debug\DTO.dll.config
+D:\OSMVC\OS\BLL\bin\Debug\EntityFramework.xml
+D:\OSMVC\OS\BLL\obj\Debug\BLL.csproj.Up2Date
+D:\OSMVC\OS\BLL\obj\Debug\BLL.dll
+D:\OSMVC\OS\BLL\obj\Debug\BLL.pdb
+D:\OSMVC\OS\BLL\bin\Debug\System.Web.Mvc.xml
+D:\OSMVC\OS\BLL\bin\Debug\System.Web.Razor.xml
+D:\OSMVC\OS\BLL\bin\Debug\System.Web.WebPages.Razor.xml
+D:\OSMVC\OS\BLL\bin\Debug\System.Web.WebPages.xml
+D:\OSMVC\OS\BLL\bin\Debug\System.Web.WebPages.Deployment.xml

@@ -1,0 +1,144 @@
+﻿@model DTO.School
+
+@{
+    ViewBag.Title = "SchoolSearchDetail";
+    Layout = "~/Areas/Common/Views/Shared/_LayoutSchoolSearch.cshtml";
+}
+
+<h2>SchoolSearchDetail</h2>
+
+<div>
+    <h4>School</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.SchoolName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.SchoolName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.PhoneNo)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.PhoneNo)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Email)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Email)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Website)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Website)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Address)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Address)
+        </dd>
+
+        @*<dt>
+                @Html.DisplayNameFor(model => model.HeadBranch_Id)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.HeadBranch_Id)
+            </dd>*@
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Comments)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Comments)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.RegistrationDate)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.RegistrationDate)
+        </dd>
+
+
+        <dt>
+            @*@Html.DisplayNameFor(model => model.Country.Title)*@
+            @Html.Label("Country")
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Country.Title)
+        </dd>
+
+        <dt>
+            @*@Html.DisplayNameFor(model => model.City.Title)*@
+            @Html.Label("City")
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.City.Title)
+        </dd>
+
+        <dt>
+            @*@Html.DisplayNameFor(model => model.Area.Title)*@
+            @Html.Label("Area")
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Area.Title)
+        </dd>
+
+        <dt>
+            @*@Html.DisplayNameFor(model => model.Location.Title)*@
+            @Html.Label("Location")
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Location.Title)
+        </dd>
+
+
+        <dt>
+            @*@Html.DisplayNameFor(model => model.GenderType.Title)*@
+            @Html.Label("Gender")
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GenderType.Title)
+        </dd>
+
+
+        <dt>
+                @*@Html.DisplayNameFor(model => model.StatusType.Title)*@
+            @Html.Label("Gender")
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.StatusType.Title)
+            </dd>
+
+        @*<dt>
+                @Html.DisplayNameFor(model => model.User.username)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.User.username)
+            </dd>*@
+
+    </dl>
+</div>

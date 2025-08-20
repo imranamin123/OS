@@ -1,0 +1,303 @@
+﻿@model DTO.School
+
+@{
+    ViewBag.Title = "SchoolSearchDetail";
+    //Layout = "~/Areas/Common/Views/Shared/_LayoutSchoolSearch.cshtml";
+    Layout = "~/Areas/Common/Views/Shared/_Layout.cshtml";
+    var a = Model;
+}
+
+<link href="~/css/style.css" rel="stylesheet" />
+<br />
+<div class="hero">
+    <div class="container">
+        <h1 id="heroSchoolName">School Details</h1>
+        @*<p>Search any school of your desire and enroll your child</p>*@
+    </div>
+
+    <div class="wave"></div>
+</div>
+<div class="container mt-5">
+    <div class="row">
+        <!-- Main Content Area - 70% -->
+        <div class="col-lg-8 col-md-12 mb-4">
+            <div class="content-area">
+                <img id="schoolImage" src="@Model.ImagePath" class="school-img" alt="School Image">
+
+                <!-- Details -->
+                <div>
+
+                    <div class="section-title">@Model.SchoolType.Title</div>
+                    <div class="section-title"><span style="color: blue; font-size:25px;">@Model.SchoolName</span> </div>
+                    @*<div class="detail-item"><strong>Phone:</strong> <span id="website">@Model.SchoolName</span></div>*@
+                    <div class="details-grid">
+                        <div class="detail-item"><strong>Phone:</strong> <span id="website">@Model.PhoneNo</span></div>
+                        <div class="detail-item"><strong>Address:</strong> <span id="website">@Model.Address</span></div>
+                        <div class="detail-item">
+                            <strong>Website:</strong> <a href="@Model.Website" target="_blank">@Model.Website</a> @*<span id="website">@Model.Website</span></div>*@
+                            <div class="detail-item"><strong>Country:</strong> <span id="country">@Model.Country.Title</span></div>
+
+                            <div class="detail-item"><strong>City:</strong> <span id="city">@Model.City.Title</span></div>
+                            @{
+                                var Area = Model.Area;
+                                string AreaName = string.Empty;
+                                if (Area != null)
+                                {
+                                    AreaName = Area.Title;
+                                }
+                            }
+                            <div class="detail-item"><strong>Area:</strong> <span id="area">@AreaName</span></div>
+                            @{
+                                var location = Model.Location;
+                                string LocationName = string.Empty;
+                                if (location != null)
+                                {
+                                    LocationName = location.Title;
+                                }
+                            }
+
+                            <div class="detail-item"><strong>Location:</strong> <span id="location">@LocationName</span></div>
+                            @*<div class="detail-item"><strong>Established:</strong> <span id="location">@Model.RegistrationDate.GetValueOrDefault(DateTime.Now).ToString("yyyy")</span></div>*@
+
+                            <div class="detail-item"><strong>Gender:</strong> <span id="gender">@Model.GenderType.Title</span></div>
+                            <div class="detail-item"><strong>Status:</strong> <span id="status">@Model.StatusType.Title</span></div>
+                        </div>
+                    </div>
+
+
+                    <!-- Description -->
+                    <div>
+                        <div class="section-title">Description</div>
+                        <div class="description" id="comments"> @Html.Raw(Model.Comments)</div>
+                        @*<div class="description" id="descriptionText"></div>*@
+                    </div>
+                </div>
+        </div>
+
+        <!-- Ad Area - 30% -->
+        <div class="col-md-3 col-lg-4">
+            <div class="p-4 bg-white shadow-sm rounded">
+                <h5 class="text-center text-muted mb-4"></h5>
+
+                <!-- Mock Ad 1 -->
+                <div class="mb-4 border rounded shadow-sm p-3 bg-light">
+                    <small class="text-muted d-block mb-1">Sponsored</small>
+                    <a href="#" target="_blank" class="text-decoration-none text-dark">
+                        <div class="ad-img-container">
+                            <img src="https://picsum.photos/300/150?random=1" class="ad-img rounded mb-2" alt="Ad Banner">
+                        </div>
+                        <h6 class="mb-1">Top-Rated Schools Near You</h6>
+                        <p class="mb-0 text-muted small">Enroll today and get early admission discounts!</p>
+                    </a>
+                </div>
+
+                <!-- Mock Ad 2 -->
+                <div class="mb-4 border rounded shadow-sm p-3 bg-light">
+                    <small class="text-muted d-block mb-1">Advertisement</small>
+                    <a href="#" target="_blank" class="text-decoration-none text-dark">
+                        <div class="ad-img-container">
+                            <img src="https://picsum.photos/300/150?random=2" class="ad-img rounded mb-2" alt="Ad Banner">
+                        </div>
+                        <h6 class="mb-1">Buy School Supplies Online</h6>
+                        <p class="mb-0 text-muted small">Back-to-school kits, uniforms &amp; more. Fast delivery.</p>
+                    </a>
+                </div>
+
+                <!-- Mock Ad 3 -->
+                <div class="mb-4 border rounded shadow-sm p-3 bg-light">
+                    <small class="text-muted d-block mb-1">Advertisement</small>
+                    <a href="#" target="_blank" class="text-decoration-none text-dark">
+                        <div class="ad-img-container">
+                            <img src="https://picsum.photos/300/150?random=1" class="ad-img rounded mb-2" alt="Ad Banner">
+                        </div>
+                        <h6 class="mb-1">Buy School Supplies Online</h6>
+                        <p class="mb-0 text-muted small">Back-to-school kits, uniforms &amp; more. Fast delivery.</p>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+</div>
+
+<!-- JavaScript to Fill Details -->
+<script>
+    const navbar = document.querySelector('.navbar');
+
+    window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY;
+        const heroHeight = document.querySelector('.hero').offsetHeight;
+
+        if (scrollY > heroHeight - 100) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+    const data = JSON.parse(localStorage.getItem('schoolDetails'));
+
+    if (data) {
+        document.getElementById('heroSchoolName').textContent = data.schoolName || 'Full School Details';
+        document.getElementById('schoolImage').src = data.schoolImage || '';
+        document.getElementById('website').textContent = data.website || 'N/A';
+        document.getElementById('country').textContent = data.country || 'N/A';
+        document.getElementById('city').textContent = data.city || 'N/A';
+        document.getElementById('area').textContent = data.area || 'N/A';
+        document.getElementById('location').textContent = data.location || 'N/A';
+        document.getElementById('gender').textContent = data.gender || 'N/A';
+        document.getElementById('status').textContent = data.status || 'N/A';
+
+        const description = `
+${data.schoolName} provides a nurturing and inclusive environment where every student is encouraged to excel academically and personally. With a dedicated team of educators, the school fosters growth and confidence, ensuring students are well-prepared for the future. The school's commitment to excellence, creativity, and character development is what makes it stand out in the community.
+
+We aim to create an atmosphere where students feel valued, respected, and inspired to reach their full potential.
+
+Address: ${data.location || 'N/A'}
+Contact: ${data.contact || '[N/A]'}
+`.trim();
+
+        document.getElementById('descriptionText').textContent = description;
+    }
+
+</script>
+
+@*<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>*@
+
+
+<!--<h2>SchoolSearchDetail</h2>
+
+<div>
+    <h4>School</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.SchoolName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.SchoolName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.PhoneNo)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.PhoneNo)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Email)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Email)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Website)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Website)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Address)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Address)
+        </dd>-->
+@*<dt>
+        @Html.DisplayNameFor(model => model.HeadBranch_Id)
+    </dt>
+
+    <dd>
+        @Html.DisplayFor(model => model.HeadBranch_Id)
+    </dd>*@
+
+<!--<dt>
+    @Html.DisplayNameFor(model => model.Comments)
+</dt>
+
+<dd>
+    @Html.DisplayFor(model => model.Comments)
+</dd>
+
+<dt>
+    @Html.DisplayNameFor(model => model.RegistrationDate)
+</dt>
+
+<dd>
+    @Html.DisplayFor(model => model.RegistrationDate)
+</dd>
+
+
+<dt>-->
+@*@Html.DisplayNameFor(model => model.Country.Title)*@
+<!--@Html.Label("Country")
+</dt>
+
+<dd>
+    @Html.DisplayFor(model => model.Country.Title)
+</dd>
+
+<dt>-->
+@*@Html.DisplayNameFor(model => model.City.Title)*@
+<!--@Html.Label("City")
+</dt>
+
+<dd>
+    @Html.DisplayFor(model => model.City.Title)
+</dd>
+
+<dt>-->
+@*@Html.DisplayNameFor(model => model.Area.Title)*@
+<!--@Html.Label("Area")
+</dt>
+
+<dd>
+    @Html.DisplayFor(model => model.Area.Title)
+</dd>
+
+<dt>-->
+@*@Html.DisplayNameFor(model => model.Location.Title)*@
+<!--@Html.Label("Location")
+</dt>
+
+<dd>
+    @Html.DisplayFor(model => model.Location.Title)
+</dd>
+
+
+<dt>-->
+@*@Html.DisplayNameFor(model => model.GenderType.Title)*@
+<!--@Html.Label("Gender")
+</dt>
+
+<dd>
+    @Html.DisplayFor(model => model.GenderType.Title)
+</dd>
+
+
+<dt>-->
+@*@Html.DisplayNameFor(model => model.StatusType.Title)*@
+<!--@Html.Label("Gender")
+</dt>
+
+<dd>
+    @Html.DisplayFor(model => model.StatusType.Title)
+</dd>-->
+@*<dt>
+        @Html.DisplayNameFor(model => model.User.username)
+    </dt>
+
+    <dd>
+        @Html.DisplayFor(model => model.User.username)
+    </dd>*@
+
+<!--</dl>
+</div>-->

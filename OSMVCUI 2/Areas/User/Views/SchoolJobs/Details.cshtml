@@ -1,0 +1,172 @@
+﻿@model DTO.Job
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/User/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>Job</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @*@Html.DisplayNameFor(model => model.School.SchoolName)*@
+            @Html.Label("School Name")
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.School.SchoolName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Title)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Title)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Description)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Description)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.PostingLocation)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.PostingLocation)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.SalaryFrom)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.SalaryFrom)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.SalaryTo)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.SalaryTo)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Skills)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Skills)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TotalPositions)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TotalPositions)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.MinimumExperience)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.MinimumExperience)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.PostingDate)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.PostingDate)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ApplyBefore)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ApplyBefore)
+        </dd>
+
+        <dt>
+            @*@Html.DisplayNameFor(model => model.StatusType.Title)*@
+            @Html.Label("Status")
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.StatusType.Title)
+        </dd>
+
+        <dt>
+            @*@Html.DisplayNameFor(model => model.EducationType.Title)*@
+            @Html.Label("Education Type");
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.EducationType.Title)
+        </dd>
+
+        <dt>
+            @*@Html.DisplayNameFor(model => model.Gender.Title)*@
+            @Html.Label("Gender");
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Gender.Title)
+        </dd>
+
+        <dt>
+            @*@Html.DisplayNameFor(model => model.JobCareerLevelType.Title)*@
+            @Html.Label("Career Level")
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.JobCareerLevelType.Title)
+        </dd>
+
+        <dt>
+            @*@Html.DisplayNameFor(model => model.JobCategoryType.Title)*@
+            @Html.Label("Category")
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.JobCategoryType.Title)
+        </dd>
+
+        <dt>
+            @*@Html.DisplayNameFor(model => model.JobShiftType.Title)*@
+            @Html.Label("Shift")
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.JobShiftType.Title)
+        </dd>
+
+        <dt>
+            @*@Html.DisplayNameFor(model => model.JobType.Title)*@
+            @Html.Label("Job Type")
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.JobType.Title)
+        </dd>
+
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.Id }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

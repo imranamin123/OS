@@ -1,0 +1,180 @@
+﻿@model IEnumerable<DTO.School>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+
+@if (TempData["Msg"] != null)
+{
+    <div class="alert alert-dismissible alert-info">
+        <button type="button" class="close" data-dismiss="alert">&times;</button>
+        <h4>@TempData["Msg"].ToString()</h4>
+    </div>
+}
+
+
+<script>
+    $().ready(function () {
+        var checkIds;
+
+        //$(document).ajaxStart(function () {
+        //    $("#loading").show();
+        //});
+
+        //$(document).ajaxStop(function () {
+        //    $("#loading").hide();
+        //});
+
+        BindSelectAll();
+        //$("#SelectAll").click(function (event) {
+        //    if(this.checked)
+        //    {
+        //        $(".chk").each(function () {
+        //            this.checked = true;
+        //        });
+        //    }
+        //    else
+        //    {
+        //        $(".chk").each(function () {
+        //            this.checked = false;
+        //        });
+        //    }
+        //});
+
+
+        $("#Approve").click(function (event) {
+           checkIds = $(".chk").filter(":checked").map(function () { return this.id });
+            $.ajax({
+                type: "POST",
+                url:"@Url.Action( "ApproveOrRejectAll", "ApproveSchools")",
+                //traditional: true,
+                data:{Ids:checkIds.toArray(), Status:2, CurrentStatus:"@ViewBag.Status"},
+                success:function(data){
+                    debugger;
+                    //location.reload();
+                    //alert(data);
+                    $("#Data").html(data);
+                    BindSelectAll();
+                },
+                error:function(){
+                    debugger;
+                    alert("Error");
+                }
+            });
+        });
+
+        $("#Reject").click(function (event) {
+
+            checkIds = $(".chk").filter(":checked").map(function () { return this.id });
+            var st = @ViewBag.Status;
+            $.ajax({
+
+                type: "POST",
+                url:"@Url.Action( "ApproveOrRejectAll", "ApproveSchools")",
+                //traditional: true,
+                data: { Ids: checkIds.toArray(), Status: "3",CurrentStatus:st},
+                success: function (data) {
+                    debugger;
+                    //location.reload();
+                    //alert(data);
+                    $("#Data").html(data);
+                    BindSelectAll();
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    debugger;
+                    alert(xhr.status);
+                    alert(thrownError);
+                }
+            });
+
+        });
+    });
+
+    function BindSelectAll() {
+        debugger
+        $("#SelectAll").click(function (event) {
+            if (this.checked) {
+                $(".chk").each(function () {
+                    this.checked = true;
+                });
+            }
+            else {
+                $(".chk").each(function () {
+                    this.checked = false;
+                });
+            }
+        });
+    }
+
+    function ConfirmApprove() {
+        return confirm("Are you sure you want to Approve?");
+    }
+
+    function ConfirmReject() {
+        return confirm("Are you sure you want to Reject?");
+    }
+
+</script>
+
+
+
+<div id="loading" class="modal table-bordered">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Loading...</h4>
+            </div>
+        </div>
+        <div class="modal-body">
+            <div class="progress progress-striped active">
+                <div class="progress-bar" style="width:100%;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ul class="nav nav-pills table-bordered">
+    @if(ViewBag.Status == 0)
+    {
+        <li class="selected">@Html.ActionLink("All","Index",new { status = 0})</li>
+    }
+    else
+    {
+        <li >@Html.ActionLink("All", "Index", new { status = 0 })</li>
+    }
+    @if (ViewBag.Status == 1)//pending
+    {
+        <li class="selected"> @Html.ActionLink("Pending", "Index", new { status = 1 })</li>
+    }
+    else
+    {
+        <li > @Html.ActionLink("Pending", "Index", new { status = 1 })</li>
+    }
+    @if (ViewBag.Status == 2)// Accepted
+    {
+        <li class="selected"> @Html.ActionLink("Accepted", "Index", new { status = 2 })</li>
+    }
+    else
+    {
+        <li > @Html.ActionLink("Accepted", "Index", new { status = 2 })</li>
+    }
+    @if (ViewBag.Status == 3)//Rejected
+    {
+        <li class="selected"> @Html.ActionLink("Rejected", "Index", new { status = 3 })</li>
+    }
+    else
+    {
+        <li> @Html.ActionLink("Rejected", "Index", new { status = 3 })</li>
+    }
+    
+</ul>
+
+<div id="Data">
+    @Html.Partial("pv_ApproveSchools", Model)
+</div>
+
+<h2>Manage Schools</h2>
+<input type="button" id="Approve" value="Approve" class="btn btn-primary" />
+<input type="button" id="Reject" value="Reject" class="btn btn-primary" />

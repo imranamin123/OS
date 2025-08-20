@@ -1,0 +1,141 @@
+﻿@model DTO.User
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Common/Views/Shared/_Layout.cshtml";
+}
+
+
+<link href="~/Content/bootstrap.min.css" rel="stylesheet" type="text/css" />
+<link href="~/css/style.css" rel="stylesheet" />
+
+@if (TempData["Msg"] != null)
+{
+    <div class="alert alert-dismissible alert-info">
+        <button type="button" class="close" data-dismiss="alert">&times;</button>
+        <h4>@TempData["Msg"].ToString()</h4>
+    </div>
+}
+
+
+
+
+<div class="hero">
+    <div class="container">
+        <h1>Login</h1>
+        <p>Fill in the to login</p>
+    </div>
+    <div class="wave"></div>
+</div>
+
+
+<div class="container-fluid">
+    <div class="row">
+        <!-- Form Section - 60% -->
+        <div class="col-md-6 px-5">
+            <div class="form-card">
+                <form action="/Security/Login/SignIn" method="POST">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label">username</label>
+                            @*<input type="text" name="schoolName" class="form-control col-md-2" required="">*@
+                            @Html.EditorFor(model => model.username, new { htmlAttributes = new { @class = "form-control", @required = "" } })
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">password</label>
+                            <input type="password" class="form-control text-box single-line" data-val="true" data-val-required="The password field is required." id="password" name="password" required="" value="">
+                            @*@Html.EditorFor(model => model.password, new { htmlAttributes = new { @class = "form-control", @required = "" } })*@
+                            @*<input type="url" name="website" class="form-control">*@
+                            @Html.ValidationMessageFor(model => model.password, "", new { @class = "text-danger" })
+                        </div>
+                        @*<div class="col-12">
+                                <label class="form-label">Country</label>
+                                <input type="text" name="country" class="form-control" required="">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">City</label>
+                                <input type="text" name="city" class="form-control" required="">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Area</label>
+                                <input type="text" name="area" class="form-control">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Location</label>
+                                <input type="text" name="location" class="form-control">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Gender</label>
+                                <select name="gender" class="form-select" required="">
+                                    <option value="" selected="" disabled="">Select Gender</option>
+                                    <option value="Boys">Boys</option>
+                                    <option value="Girls">Girls</option>
+                                    <option value="Co-education">Co-education</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Status</label>
+                                <select name="status" class="form-select" required="">
+                                    <option value="" selected="" disabled="">Select Status</option>
+                                    <option value="Active">Active</option>
+                                    <option value="Under Construction">Under Construction</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Upload School Picture</label>
+                                <input type="file" name="schoolImage" class="form-control" accept="image/*" required="">
+                            </div>*@
+                        <div class="col-12 text-center mt-4">
+                            <button type="submit" class="btn btn-primary px-5 py-2">Login</button>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+        <!-- Ads Section - 40% -->
+        <div class="col-md-5 col-lg-4 px-4">
+            <div class="p-4 bg-white shadow-sm rounded" style="margin-top: 20px;">
+                <h5 class="text-center text-muted mb-4"></h5>
+
+                <!-- Ad 1 -->
+                <div class="mb-4 border rounded shadow-sm p-3 bg-light">
+                    <small class="text-muted d-block mb-1">Sponsored</small>
+                    <a href="#" target="_blank" class="text-decoration-none text-dark">
+                        <img src="https://picsum.photos/600/200?random=1" class="w-100 rounded mb-2" alt="Ad Banner" style="object-fit: cover; height: auto;">
+                        <h6 class="mb-1">Top-Rated Schools Near You</h6>
+                        <p class="mb-0 text-muted small">Enroll today and get early admission discounts!</p>
+                    </a>
+                </div>
+
+                <!-- Ad 2 -->
+                <div class="mb-4 border rounded shadow-sm p-3 bg-light">
+                    <small class="text-muted d-block mb-1">Advertisement</small>
+                    <a href="#" target="_blank" class="text-decoration-none text-dark">
+                        <img src="https://picsum.photos/600/200?random=2" class="w-100 rounded mb-2" alt="Ad Banner" style="object-fit: cover; height: auto;">
+                        <h6 class="mb-1">Buy School Supplies Online</h6>
+                        <p class="mb-0 text-muted small">Back-to-school kits, uniforms &amp; more. Fast delivery.</p>
+                    </a>
+                </div>
+
+                <!-- Ad 3 -->
+                <div class="mb-4 border rounded shadow-sm p-3 bg-light">
+                    <small class="text-muted d-block mb-1">Advertisement</small>
+                    <a href="#" target="_blank" class="text-decoration-none text-dark">
+                        <img src="https://picsum.photos/600/200?random=3" class="w-100 rounded mb-2" alt="Ad Banner" style="object-fit: cover; height: auto;">
+                        <h6 class="mb-1">Online Learning Resources</h6>
+                        <p class="mb-0 text-muted small">Interactive courses and video lessons for all ages.</p>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+
+    </div>
+</div>
+
+
+<script src="~/Scripts/bootstrap.min.js"></script>
+

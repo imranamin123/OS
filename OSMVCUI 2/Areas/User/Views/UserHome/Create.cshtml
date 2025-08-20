@@ -1,0 +1,395 @@
+﻿@model DTO.School
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Areas/User/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Create School</h2>
+
+@using (Html.BeginForm("Create","UserHome",FormMethod.Post)) 
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <hr />
+        <div class="form-group">
+            @Html.LabelFor(model => model.SchoolName, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.SchoolName, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.SchoolName, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.PhoneNo, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.PhoneNo, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.PhoneNo, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Email, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Website, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Website, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Website, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Address, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Address, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Address, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.GenderType_Id, "GenderType_Id", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+
+                @Html.DropDownListFor(model => model.GenderType_Id, new SelectList(Model.GenderTypeList, "Id", "Title"), htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.GenderType_Id, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Comments, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Comments, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Comments, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Country", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.Country_Id, new SelectList(Model.CountryList, "Id", "Title"), htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Country_Id, "", new { @class = "text-danger" })
+            </div>
+        </div>
+       
+
+        <div class="form-group">
+            @Html.Label("City", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.City_Id, new SelectList(Model.CityList, "Id", "Title"), htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.City_Id, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Area", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.Area_Id, new SelectList(Model.AreaList, "Id", "Title"), htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Area_Id, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Location", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.Location_Id, new SelectList(Model.LocationList, "Id", "Title"), htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Location_Id, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group" style="display:none;">
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.RegistrationDate, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.EditorFor(model => model.user_Id, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.EditorFor(model => model.StatusType_Id, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.EditorFor(model => model.HeadBranch_Id, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Create" class="btn btn-default" onclick="return validateForm();"/>
+            </div>
+        </div>
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>
+
+
+
+<script id="myscript">
+    $().ready(function () {
+        debugger;
+        fillCountries();
+
+        $("#Country_Id").change(function (event) {
+            //if ($("#Country_Id").val() > 0) {
+                clearDropdowns("Country_Id");
+                fillCities();
+            //}
+        });
+
+        $("#City_Id").change(function (event) {
+            //if ($("#City_Id").val() > 0) {
+                clearDropdowns("City_Id");
+                fillAreas();
+
+            //}
+        });
+
+        $("#Area_Id").change(function (event) {
+            //if ($("#Area_Id").val() > 0) {
+                clearDropdowns("Area_Id");
+                fillLocations();
+           // }
+        });
+
+        $("#Location_Id").change(function (event) {
+           // if ($("#Location_Id").val() > 0) {
+                clearDropdowns("Location_Id");
+                fillSchoolList();
+           // }
+        });
+
+    });
+
+    function validateForm()
+    {
+        if ($("#Country_Id").val() == 0) {
+            alert("Please Select Country");
+            return false;
+        }
+        else {
+            return true;
+        }
+    }
+
+    function resetSearch()
+    {
+        fillCountries();
+        $("#City_Id").html("");
+        $("#Area_Id").html("");
+        $("#Location_Id").html("");
+    }
+
+    function clearDropdowns(dropdown)
+    {
+        switch(dropdown)
+        {
+            case "Country_Id":
+                $("#City_Id").html("");
+                $("#Area_Id").html("");
+                $("#Location_Id").html("");
+                break;
+            case "City_Id":
+                $("#Area_Id").html("");
+                $("#Location_Id").html("");
+                break;
+            case "Area_Id":
+                $("#Location_Id").html("");
+                break;
+        }
+    }
+
+    function fillCountries() {
+        debugger
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("GetCountrySelectList", new { controller ="Country", area="Admin"})",
+            traditional: true,
+            data: {  },
+            success: function (data) {
+                debugger;
+                $("#Country_Id").html(data);
+                fillCities();
+            },
+            error: function () {
+                alert("Error");
+            }
+        });
+    }
+
+    function fillCities() {
+        debugger
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("GetCitySelectList", new { controller ="City", area="Admin"})",
+            traditional: true,
+            data: { id: $("#Country_Id").val() },
+            success: function (data) {
+                debugger;
+                $("#City_Id").html(data);
+                fillAreas();
+                //fillSchoolList();
+            },
+
+            error: function () {
+                alert("Error");
+            }
+        });
+    }
+
+    function fillAreas() {
+        debugger;
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("GetAreaSelectList", new {controller="Area", area = "Admin"})",
+            traditional: true,
+            data: { id: $("#City_Id").val() },
+            success: function (data) {
+                debugger;
+                $("#Area_Id").html(data);
+                //$("#lnkCreate").attr("href", "/Admin/Location/Create/" + $('#Area_Id').val());
+                fillLocations();
+                //fillSchoolList();
+            },
+
+            error: function () {
+                alert("Error");
+
+            }
+        });
+    }
+
+    function fillLocations() {
+        debugger;
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("GetLocationSelectList", new { controller = "Location", area = "Admin" })",
+            traditional: true,
+            data: { id: $("#Area_Id").val() },
+            success: function (data) {
+                $("#Location_Id").html(data);
+                //fillSchoolList();
+
+                //$("#data").html(data);
+            },
+
+            error: function () {
+                alert("Error");
+
+            }
+        });
+    }
+
+    @*function fillSchoolList() {
+        debugger;
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("GetSchoolSearchList", new { controller = "SchoolSearch", area = "Common" })",
+            traditional: true,
+            data: { Country_Id: $("#Country_Id").val(), City_Id: $("#City_Id").val(), Area_Id: $("#Area_Id").val(), Location_Id:$("#Location_Id").val() },
+            success: function (data) {
+                debugger;
+                $("#data").html(data)
+            },
+            error: function () {
+                alert("Error");
+            }
+        });
+    }*@
+
+
+</script>
+
+
+
+
+@*<script id="myscript">
+    $().ready(function () {
+
+        debugger;
+        //fillCities();
+        //fillAreas();
+        //fillLocations();
+
+        $("#Country_Id").change(function (event) {
+            //$("#lnkCreate").attr("href", "/Admin/Area/Create/" + $('#Country_Id').val());//  $('#Country_Id').val();
+            debugger;
+            fillCities();
+        });
+
+        $("#City_Id").change(function (event) {
+            fillAreas();
+
+        });
+
+        $("#Area_Id").change(function (event) {
+            fillLocations();
+        });
+
+
+
+    });
+
+    function fillCities() {
+        debugger
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("GetCitySelectList", new { controller ="City", area="Admin"})",
+            traditional: true,
+            data: { id: $("#Country_Id").val() },
+            success: function (data) {
+                debugger;
+                $("#City_Id").html(data);
+                fillAreas();
+            },
+
+            error: function () {
+                alert("Error");
+            }
+        });
+    }
+
+    function fillAreas() {
+        debugger;
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("GetAreaSelectList", new {controller="Area", area = "Admin"})",
+            traditional: true,
+            data: { id: $("#City_Id").val() },
+            success: function (data) {
+                debugger;
+                $("#Area_Id").html(data);
+                //$("#lnkCreate").attr("href", "/Admin/Location/Create/" + $('#Area_Id').val());
+                fillLocations();
+            },
+
+            error: function () {
+                alert("Error");
+
+            }
+        });
+    }
+
+    function fillLocations() {
+        debugger;
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("GetLocationSelectList", new { controller = "Location", area = "Admin" })",
+            traditional: true,
+            data: { id: $("#Area_Id").val() },
+            success: function (data) {
+                $("#Location_Id").html(data)
+                debugger;
+                //$("#data").html(data);
+            },
+
+            error: function () {
+                alert("Error");
+
+            }
+        });
+    }
+
+</script>*@
+

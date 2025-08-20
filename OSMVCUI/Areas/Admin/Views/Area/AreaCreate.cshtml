@@ -1,0 +1,229 @@
+﻿
+@model DTO.Area
+
+@{
+    ViewBag.Title = "Area";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    var mod = Model;
+}
+
+
+<div id="content">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>Area Form</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item active">General Form</li>
+                    </ol>
+                </div>
+            </div>
+        </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <!-- left column -->
+                <div class="col-md-12">
+
+
+                    <!-- Horizontal Form -->
+                    <div class="card card-primary">
+                        <div class="card-header">
+                            <h3 class="card-title">Area Form</h3>
+                        </div>
+                        <!-- /.card-header -->
+                        <!-- form start -->
+                        @*<form method="Post" action="/Admin/Country/Edit" class="form-horizontal">*@
+                        @using (Html.BeginForm("AreaCreate", "Area", FormMethod.Post, new { @id = "myForm" }))
+                        {
+
+                            @Html.HiddenFor(model => model.Id)
+                            <div class="card-body">
+                                <div class="form-group row">
+                                    <label for="inputEmail3" class="col-sm-2 col-form-label">ID</label>
+                                    <div class="col-sm-10">
+                                        <input class="form-control text-box single-line valid" id="Id" name="Id" readonly="readonly" type="number" value="@Model.Id" aria-describedby="Id-error" aria-invalid="false">
+
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label for="inputPassword3" class="col-sm-2 col-form-label">City</label>
+                                    <div class="col-sm-10">
+                                        @Html.DropDownListFor(model => model.City_Id, (SelectList)ViewBag.CityId, htmlAttributes: new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.City_Id, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+
+                                <div class="form-group row">
+                                    <label for="inputPassword3" class="col-sm-2 col-form-label">Area</label>
+                                    <div class="col-sm-10">
+                                        @Html.EditorFor(model => model.Title, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                            </div>
+                            <!-- /.card-body -->
+                            <div class="card-footer">
+                                <div class="form-group col-sm-12 marginTop-10">
+                                    <div class="col-sm-6">
+
+                                        <a href="/Admin/Area/AreaList" class="btn btn-info ">Back to List</a>
+                                        @*<a href="#" id="lnkCreate" class="btn btn-success">Add</a>*@
+                                        <a href="/Admin/Area/AreaCreate/0" class="btn btn-success">Add</a>
+                                        <a href="#" class="btn btn-danger " onclick="location.reload();">Cancel</a>
+                                        @*<a href="#" class="btn btn-primary SaveSecUser ">Save</a>*@
+                                        <button type="submit" class="btn btn-primary">Save</button>
+                                    </div>
+
+                                </div>
+
+                                @*<button type="submit" class="btn btn-primary">Sign in</button>
+                                    <button type="submit" class="btn btn-default float-right">Cancel</button>*@
+                            </div>
+                            <!-- /.card-footer -->
+                        }
+                        @*</form>*@
+                    </div>
+                    <!-- /.card -->
+                </div>
+                <!--/.col (left) -->
+            </div>
+            <!-- /.row -->
+        </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- /.content -->
+</div>
+
+<script src="~/V3/plugins/jquery/jquery.min.js"></script>
+@section Scripts {
+    <script id="myscript">
+        $().ready(function () {
+            $("#lnkCreate").attr("href", "/Admin/Area/AreaCreate/" + @ViewBag.CountryId);
+            //fillCities();
+
+            //$("#CountryId").change(function (event) {
+            //    $("#lnkCreate").attr("href", "/Admin/Area/Create/" + $('#CountryId').val());//  $('#CountryId').val();
+            //    fillCities();
+            //});
+
+        });
+    </script>
+
+    <script>
+
+        $().ready(function () {
+
+
+            $("#myForm").submit(function (event) {
+                debugger;
+                event.preventDefault(); // Prevent immediate submission
+
+
+                if ($("#Title").val() == undefined || $("#Title").val() == "") {
+                    return false;
+                }
+
+                var obj = getObject();
+
+                $.post("/Admin/Area/AreaCreate", { area: obj }).done(function (res) {
+
+                    if (res != null) {
+                        window.location.href = "/Admin/Area/AreaList";
+                    }
+                    else {
+
+                    }
+                }).fail(function (ex) {
+
+                    alert(ex.responseText);
+
+                }).always(function () {
+                });
+
+                return false;
+            });
+
+
+        });
+
+        function getObject() {
+            var obj = {
+                Id: 0,
+                City_Id: $("#City_Id").val(),
+                Title: $("#Title").val()
+            }
+            return obj;
+        }
+
+
+    </script>
+}
+
+@*@model DTO.Area
+
+    @{
+        ViewBag.Title = "Create";
+        Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    }
+
+    <script src="~/Scripts/jquery-1.10.2.min.js"></script>
+    <script src="~/Scripts/jquery.validate.js"></script>
+    <script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+
+    <h2>Create Area</h2>
+
+    @if (TempData["Msg"] != null)
+    {
+        <div class="alert alert-dismissible alert-info">
+            <button type="button" class="close" data-dismiss="alert">&times;</button>
+            <h4>@TempData["Msg"].ToString()</h4>
+        </div>
+    }
+
+    @using (Html.BeginForm("Create","Area",FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+            <h4>Area</h4>
+            <hr />
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.City_Id, "City_Id", htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.DropDownListFor(model => model.City_Id, (SelectList)ViewBag.CityId , htmlAttributes: new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.City_Id, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Title, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.Title, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-md-offset-2 col-md-10">
+                    <input type="submit" value="Create" class="btn btn-default" />
+                </div>
+            </div>
+        </div>
+    }
+
+    <div>
+        @Html.ActionLink("Back to List", "Index")
+    </div>*@
