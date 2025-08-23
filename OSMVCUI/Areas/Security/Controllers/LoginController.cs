@@ -31,7 +31,8 @@ namespace OSMVCUI.Areas.Security.Controllers
         {
             try
             {
-                if(Membership.ValidateUser(user.username, user.password))
+                user.username = user.username.ToLower();
+                if(Membership.ValidateUser(user.username.ToLower(), user.password))
                 {
                     DTO.User loginUser = db.Users.Where(x => x.username.ToLower() == user.username.ToLower()).ToList().FirstOrDefault();
 

@@ -3,7 +3,7 @@
 <Project>
   <PropertyGroup>
     <_PublishTargetUrl>D:\OSMVC\Publish</_PublishTargetUrl>
-    <History>True|2025-08-04T08:09:25.3149778Z||;True|2025-08-01T16:38:17.0831388+05:00||;</History>
+    <History>True|2025-08-23T12:30:50.9590475Z||;True|2025-08-04T13:09:25.3149778+05:00||;True|2025-08-01T16:38:17.0831388+05:00||;</History>
     <LastFailureDetails />
   </PropertyGroup>
   <ItemGroup>
@@ -110,7 +110,7 @@
       <publishTime>08/01/2025 11:39:07</publishTime>
     </File>
     <File Include="Areas/Admin/Views/Shared/_TopNavebar.cshtml">
-      <publishTime>07/31/2025 19:48:38</publishTime>
+      <publishTime>08/05/2025 12:01:48</publishTime>
     </File>
     <File Include="Areas/Admin/Views/web.config">
       <publishTime>05/14/2025 12:39:05</publishTime>
@@ -140,13 +140,13 @@
       <publishTime>05/14/2025 12:39:05</publishTime>
     </File>
     <File Include="Areas/Common/Views/SchoolSearch/Index.cshtml">
-      <publishTime>07/14/2025 18:41:56</publishTime>
+      <publishTime>08/23/2025 17:03:32</publishTime>
     </File>
     <File Include="Areas/Common/Views/SchoolSearch/pv_SchoolSearchList.cshtml">
-      <publishTime>07/25/2025 14:23:40</publishTime>
+      <publishTime>08/19/2025 19:45:12</publishTime>
     </File>
     <File Include="Areas/Common/Views/SchoolSearch/SchoolSearchDetail.cshtml">
-      <publishTime>08/04/2025 13:07:33</publishTime>
+      <publishTime>08/18/2025 18:08:04</publishTime>
     </File>
     <File Include="Areas/Common/Views/Shared/_header.cshtml">
       <publishTime>05/21/2025 16:29:18</publishTime>
@@ -170,7 +170,7 @@
       <publishTime>05/14/2025 12:39:05</publishTime>
     </File>
     <File Include="Areas/Security/Views/Login/Index.cshtml">
-      <publishTime>07/18/2025 17:50:15</publishTime>
+      <publishTime>08/23/2025 17:10:39</publishTime>
     </File>
     <File Include="Areas/Security/Views/Register/ChangePassword.cshtml">
       <publishTime>06/05/2025 16:57:51</publishTime>
@@ -194,7 +194,7 @@
       <publishTime>05/14/2025 12:39:07</publishTime>
     </File>
     <File Include="Areas/User/Views/Branches/BranchEdit.cshtml">
-      <publishTime>07/25/2025 12:14:42</publishTime>
+      <publishTime>08/06/2025 12:33:42</publishTime>
     </File>
     <File Include="Areas/User/Views/Branches/Branches.cshtml">
       <publishTime>05/14/2025 12:39:05</publishTime>
@@ -209,7 +209,7 @@
       <publishTime>05/14/2025 12:39:05</publishTime>
     </File>
     <File Include="Areas/User/Views/Jobs/Create.cshtml">
-      <publishTime>07/25/2025 12:46:42</publishTime>
+      <publishTime>08/06/2025 12:38:54</publishTime>
     </File>
     <File Include="Areas/User/Views/Jobs/Details.cshtml">
       <publishTime>05/14/2025 12:39:05</publishTime>
@@ -224,7 +224,7 @@
       <publishTime>06/05/2025 17:39:59</publishTime>
     </File>
     <File Include="Areas/User/Views/Shared/_Layout.cshtml">
-      <publishTime>08/01/2025 12:07:27</publishTime>
+      <publishTime>08/04/2025 15:34:31</publishTime>
     </File>
     <File Include="Areas/User/Views/Shared/_LayoutEdit.cshtml">
       <publishTime>05/14/2025 12:39:05</publishTime>
@@ -233,16 +233,16 @@
       <publishTime>08/01/2025 11:34:40</publishTime>
     </File>
     <File Include="Areas/User/Views/Shared/_TopNavebar.cshtml">
-      <publishTime>07/31/2025 19:41:43</publishTime>
+      <publishTime>08/05/2025 11:59:36</publishTime>
     </File>
     <File Include="Areas/User/Views/UserHome/Index.cshtml">
       <publishTime>05/14/2025 12:39:05</publishTime>
     </File>
     <File Include="Areas/User/Views/UserHome/UserHomeCreate.cshtml">
-      <publishTime>05/14/2025 12:39:05</publishTime>
+      <publishTime>08/06/2025 12:46:26</publishTime>
     </File>
     <File Include="Areas/User/Views/UserHome/UserHomeEdit.cshtml">
-      <publishTime>08/01/2025 13:07:41</publishTime>
+      <publishTime>08/06/2025 12:25:44</publishTime>
     </File>
     <File Include="Areas/User/Views/web.config">
       <publishTime>05/14/2025 12:39:05</publishTime>
@@ -254,10 +254,10 @@
       <publishTime>08/01/2025 16:14:04</publishTime>
     </File>
     <File Include="bin/BLL.dll">
-      <publishTime>08/04/2025 13:09:16</publishTime>
+      <publishTime>08/23/2025 17:30:32</publishTime>
     </File>
     <File Include="bin/BLL.pdb">
-      <publishTime>08/04/2025 13:09:16</publishTime>
+      <publishTime>08/23/2025 17:30:32</publishTime>
     </File>
     <File Include="bin/DAL.dll">
       <publishTime>08/04/2025 13:09:16</publishTime>
@@ -311,10 +311,10 @@
       <publishTime>05/14/2025 12:39:09</publishTime>
     </File>
     <File Include="bin/OSMVCUI.dll">
-      <publishTime>08/04/2025 13:09:17</publishTime>
+      <publishTime>08/23/2025 17:30:34</publishTime>
     </File>
     <File Include="bin/OSMVCUI.pdb">
-      <publishTime>08/04/2025 13:09:17</publishTime>
+      <publishTime>08/23/2025 17:30:34</publishTime>
     </File>
     <File Include="bin/roslyn/csc.exe">
       <publishTime>05/14/2025 12:39:09</publishTime>
@@ -7745,7 +7745,7 @@
       <publishTime>05/14/2025 12:39:07</publishTime>
     </File>
     <File Include="Web.config">
-      <publishTime>08/01/2025 16:38:05</publishTime>
+      <publishTime>08/23/2025 17:30:37</publishTime>
     </File>
   </ItemGroup>
 </Project>

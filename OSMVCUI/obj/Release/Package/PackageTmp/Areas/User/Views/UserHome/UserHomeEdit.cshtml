@@ -61,7 +61,7 @@
                         </div>
                         <!-- /.card-header -->
                         <!-- form start -->
-                        <form method="Post" action="/User/UserHome/UserHomeEdit" class="form-horizontal">
+                        <form method="Post" action="/User/UserHome/UserHomeEdit" id="frm" class="form-horizontal">
                             @*@using (Html.BeginForm("UserHomeEdit", "UserHome", FormMethod.Post))
                                 {*@
 
@@ -182,7 +182,7 @@
                                         @*<a href="#" class="btn btn-primary SaveSecUser ">Save</a>*@
                                         @*<input type="submit" class="btn btn-primary" value="Save" />*@
 
-                                        <input type="submit" value="Save" class="btn btn-primary" />
+                                        <input type="submit" value="Save" id="btnSave" class="btn btn-primary" />
                                     </div>
 
                                 </div>
@@ -248,6 +248,20 @@
     $(document).ready(function () {
         debugger;
         //fillCountries();
+        
+        $('#Country_Id').removeAttr('data-val data-val-required');
+        $('#City_Id').removeAttr('data-val data-val-required');
+        $('#Area_Id').removeAttr('data-val data-val-required');
+        $('#Location_Id').removeAttr('data-val data-val-required');
+
+        $('#Country_Id').removeAttr('data-val-number');
+        $('#City_Id').removeAttr('data-val-number');
+        $('#Area_Id').removeAttr('data-val-number');
+        $('#Location_Id').removeAttr('data-val-number');
+
+        $('#frm').submit(function (e) {
+            $('#btnSave').attr('disabled', true);
+        });
 
         $("#Country_Id").change(function (event) {
             //if ($("#Country_Id").val() > 0) {

@@ -59,7 +59,7 @@
                         </div>
                         <!-- /.card-header -->
                         <!-- form start -->
-                        @using (Html.BeginForm("Create", "jobs", FormMethod.Post))
+                        @using (Html.BeginForm("Create", "jobs", FormMethod.Post, new { @id = "frm" } ))
                         {
                             @Html.AntiForgeryToken()
 
@@ -282,6 +282,11 @@
     <script>
 
         $(function () {
+
+            $('#frm').submit(function (e) {
+                $('#btnSave').attr('disabled', true);
+            });
+
             // Summernote
             $('#Description').summernote({
                 height: 200,

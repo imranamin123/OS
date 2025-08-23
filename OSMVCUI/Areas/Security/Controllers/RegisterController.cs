@@ -29,13 +29,15 @@ namespace OSMVCUI.Areas.Security.Controllers
         [HttpPost]
         public ActionResult Create(DTO.User user)
         {
+            user.username = user.username.ToLower();
+
             if(ModelState.IsValid)
             {
                 var db = new OSDBContext();
                 user.StatusType_Id = 1;//pending
                 user.UserGroup_Id = 2;// school admin
 
-                var userFound = db.Users.Where(x => x.username == user.username).FirstOrDefault();
+                var userFound = db.Users.Where(x => x.username == user.username.ToLower()).FirstOrDefault();
 
                 if (userFound != null)
                 {

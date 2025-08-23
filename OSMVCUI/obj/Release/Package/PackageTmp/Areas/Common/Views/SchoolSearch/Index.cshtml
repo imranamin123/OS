@@ -190,20 +190,20 @@
 
 <div id="attachmentModel" class="modal fade bs-model-lg" tabindex="-1" role="dialog">
     @*<div class="modal-dialog" style="width: 628px;">*@
-        <div class="modal-dialog" ">
+    <div class="modal-dialog" ">
 
-            <!-- Modal content-->
-            <div class="modal-content">
-                @*<div class="modal-header">
+        <!-- Modal content-->
+        <div class="modal-content">
+            @*<div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
                 </div>*@
-                <div class="modal-body" id="cont">
-                    <object id="obj"></object>
-                </div>
+            <div class="modal-body" id="cont">
+                <object id="obj"></object>
             </div>
-
         </div>
+
     </div>
+</div>
 
 
 
@@ -358,7 +358,8 @@
 
                 $("#CityId").html(data);
                 /*$("#CityId").prepend("<option>-- Select -- </option>");*/
-                $('#CityId option:eq(1)').prop('selected', true);
+                //$('#CityId option:eq(1)').prop('selected', true);
+                $('#CityId').val("1").trigger('change');
 
                 fillAreas();
                 fillSchoolList();
@@ -438,7 +439,47 @@
         });
       }
 
+
     function fillSchoolList() {
+
+        $('#tblTable').DataTable({
+            "processing": true,       // Show processing indicator
+            "serverSide": true,       // Enable server-side mode
+            "ajax": {
+                "url": "/YourController/GetData", // Server endpoint
+                "type": "POST"                    // Or GET
+            },
+            "columns": [
+                { "data": "Id" },
+                { "data": "Name" },
+                { "data": "Email" },
+                { "data": "CreatedDate" }
+            ]
+        });
+
+         $.ajax({
+             type: "GET",
+             url: "@Url.Action("GetSchoolSearchList", new { controller = "SchoolSearch", area = "Common" })",
+             traditional: true,
+             data: {
+                 countryId: $("#CountryId").val(),
+                 cityId: $("#CityId").val(),
+                 areaId: $("#AreaId").val(),
+                 locationId: $("#LocationId").val(),
+                 SchoolTypeId: $("#SchoolTypeId").val(),
+                 schoolName: $("#searchInput").val()
+                 },
+             success: function (data) {
+
+                 $("#data").html(data)
+
+             },
+             error: function () {
+                 alert("Error");
+             }
+         });
+     }
+    @*function fillSchoolList() {
 
         $.ajax({
             type: "GET",
@@ -461,7 +502,7 @@
                 alert("Error");
             }
         });
-    }
+    }*@
 
     function loadCriteria() {
         $('#CountryId option:eq(1)').prop('selected', true).trigger("change");

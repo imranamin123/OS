@@ -85,6 +85,14 @@
 
     $(document).on('click', function (event) {
         //Do stuff
+        $('#Area_Id').removeAttr('data-val data-val-required');
+        $('#Location_Id').removeAttr('data-val data-val-required');
+
+        $('#Country_Id').removeAttr('data-val-number');
+        $('#City_Id').removeAttr('data-val-number');
+        $('#Area_Id').removeAttr('data-val-number');
+        $('#Location_Id').removeAttr('data-val-number');
+
 
         $(".decimal").on("keypress keyup blur", function (event) {
             $(this).val($(this).val().replace(/[^0-9\.]/g, ''));

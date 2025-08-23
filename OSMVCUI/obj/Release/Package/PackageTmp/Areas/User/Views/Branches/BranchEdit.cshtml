@@ -51,7 +51,7 @@
                         </div>
                         <!-- /.card-header -->
                         <!-- form start -->
-                        <form method="Post" action="/User/Branches/BranchEdit" class="form-horizontal">
+                        <form method="Post" id="frm" action="/User/Branches/BranchEdit" class="form-horizontal">
                             @*@using (Html.BeginForm("UserHomeEdit", "UserHome", FormMethod.Post))
                                 {*@
 
@@ -177,7 +177,7 @@
 
                                         <a href="/User/Branches/Index" class="btn btn-info ">Back to List</a>
                                         <a href="#" class="btn btn-danger " onclick="location.reload();">Cancel</a>
-                                        <input type="submit" value="Save" class="btn btn-primary" />
+                                        <input type="submit" value="Save" id="btnSave" class="btn btn-primary" />
                                     </div>
 
                                 </div>
@@ -203,9 +203,25 @@
 
 @section Scripts {
     <script src="~/V3/plugins/summernote/summernote-bs4.min.js"></script>
+
 }
 <script>
     $(function () {
+
+        $('#Country_Id').removeAttr('data-val data-val-required');
+        $('#City_Id').removeAttr('data-val data-val-required');
+        $('#Area_Id').removeAttr('data-val data-val-required');
+        $('#Location_Id').removeAttr('data-val data-val-required');
+
+        $('#Country_Id').removeAttr('data-val-number');        
+        $('#City_Id').removeAttr('data-val-number');                        
+        $('#Area_Id').removeAttr('data-val-number');                
+        $('#Location_Id').removeAttr('data-val-number');
+
+        $('#frm').submit(function (e) {
+            $('#btnSave').attr('disabled', true);
+        });
+
         // Summernote
         $('#Comments').summernote({
             height: 200,

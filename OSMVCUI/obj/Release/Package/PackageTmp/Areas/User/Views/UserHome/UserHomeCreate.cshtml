@@ -7,7 +7,7 @@
 
 <h2>Create School</h2>
 
-@using (Html.BeginForm("Create","UserHome",FormMethod.Post)) 
+@using (Html.BeginForm("Create","UserHome",FormMethod.Post, new {@id="frm"})) 
 {
     @Html.AntiForgeryToken()
 
@@ -114,7 +114,7 @@
 
         <div class="form-group">
             <div class="col-md-offset-2 col-md-10">
-                <input type="submit" value="Create" class="btn btn-default" onclick="return validateForm();"/>
+                <input type="submit" value="Create" id="btnSave" class="btn btn-default" onclick="return validateForm();"/>
             </div>
         </div>
     </div>
@@ -130,6 +130,20 @@
     $().ready(function () {
         debugger;
         fillCountries();
+
+        $('#Country_Id').removeAttr('data-val data-val-required');
+        $('#City_Id').removeAttr('data-val data-val-required');
+        $('#Area_Id').removeAttr('data-val data-val-required');
+        $('#Location_Id').removeAttr('data-val data-val-required');
+
+        $('#Country_Id').removeAttr('data-val-number');
+        $('#City_Id').removeAttr('data-val-number');
+        $('#Area_Id').removeAttr('data-val-number');
+        $('#Location_Id').removeAttr('data-val-number');
+
+        $('#frm').submit(function (e) {
+            $('#btnSave').attr('disabled', true);
+        });
 
         $("#Country_Id").change(function (event) {
             //if ($("#Country_Id").val() > 0) {
